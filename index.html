@@ -1,0 +1,2771 @@
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS 240 — Final Exam Practice Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,wght@0,400;0,500;0,700;1,400&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f12;
+    --bg-elev: #16181d;
+    --bg-elev-2: #1d2026;
+    --line: #2a2e36;
+    --ink: #e9e3d4;
+    --ink-dim: #9a958a;
+    --ink-faint: #5d5a52;
+    --accent: #f4b860;
+    --accent-soft: #c89456;
+    --good: #87c08f;
+    --bad: #d97a6c;
+    --code: #cfe1c7;
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Inter Tight', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(244, 184, 96, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 85% 100%, rgba(135, 192, 143, 0.03) 0%, transparent 40%);
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+
+  /* HEADER */
+  .masthead {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 28px;
+    margin-bottom: 32px;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .eyebrow::before {
+    content: "$ ";
+    color: var(--ink-faint);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 1.05;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--ink-dim);
+    font-style: italic;
+    max-width: 540px;
+  }
+
+  /* CONTROLS */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 28px;
+    padding: 16px 18px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  .stat {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-dim);
+  }
+
+  .stat strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .stat .accent { color: var(--accent); }
+  .stat .good { color: var(--good); }
+  .stat .bad { color: var(--bad); }
+
+  .spacer { flex: 1; }
+
+  button.btn {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 8px 16px;
+    background: var(--bg-elev-2);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    letter-spacing: 0.02em;
+  }
+  button.btn:hover {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+  button.btn.primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  button.btn.primary:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  /* TOPIC FILTER */
+  .topics {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 28px;
+  }
+  .chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: transparent;
+    color: var(--ink-dim);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    letter-spacing: 0.04em;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--ink-dim); }
+  .chip.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  /* QUESTIONS */
+  .q {
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 18px;
+    transition: border-color 0.15s ease;
+  }
+  .q.hidden { display: none; }
+  .q.correct { border-color: var(--good); }
+  .q.incorrect { border-color: var(--bad); }
+
+  .q-head {
+    display: flex; gap: 14px; align-items: baseline;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .q-topic {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    border: 1px solid var(--line);
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .q-points {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-dim);
+    margin-left: auto;
+  }
+
+  .q-text {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .q-text code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--bg);
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: var(--code);
+  }
+
+  pre.code {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 0 0 16px;
+    color: var(--code);
+    line-height: 1.55;
+  }
+
+  /* OPTIONS */
+  .opts {
+    display: flex; flex-direction: column; gap: 6px;
+    margin-bottom: 14px;
+  }
+  .opt {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg-elev-2);
+    cursor: pointer;
+    transition: all 0.12s ease;
+    font-size: 15px;
+  }
+  .opt:hover { border-color: var(--ink-dim); background: var(--bg); }
+  .opt input { margin-top: 4px; accent-color: var(--accent); }
+  .opt-letter {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .opt-text { flex: 1; }
+  .opt-text code {
+    font-family: var(--mono);
+    font-size: 0.92em;
+    background: var(--bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--code);
+  }
+  .opt.selected {
+    border-color: var(--accent);
+    background: rgba(244, 184, 96, 0.08);
+  }
+  .opt.right { border-color: var(--good); background: rgba(135, 192, 143, 0.08); }
+  .opt.wrong { border-color: var(--bad); background: rgba(217, 122, 108, 0.08); }
+
+  /* SHORT ANSWER */
+  .short-input {
+    width: 100%;
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 10px 14px;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .short-input:focus { border-color: var(--accent); }
+
+  .short-textarea {
+    width: 100%;
+    min-height: 120px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.55;
+    padding: 12px 14px;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.15s ease;
+    resize: vertical;
+    tab-size: 2;
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+  }
+  .short-textarea:focus { border-color: var(--accent); }
+  .textarea-hint {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* TEST TABS */
+  .test-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 18px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px;
+    background: var(--bg-elev);
+    width: fit-content;
+  }
+  .test-tab {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 8px 18px;
+    background: transparent;
+    color: var(--ink-dim);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    letter-spacing: 0.04em;
+  }
+  .test-tab:hover { color: var(--ink); }
+  .test-tab.active {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  /* CHECK BUTTON & FEEDBACK */
+  .q-actions { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+  .check {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 7px 14px;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .check:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+  .feedback {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.55;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct {
+    background: rgba(135, 192, 143, 0.08);
+    border-left: 3px solid var(--good);
+  }
+  .feedback.incorrect {
+    background: rgba(217, 122, 108, 0.08);
+    border-left: 3px solid var(--bad);
+  }
+  .feedback-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .feedback.correct .feedback-tag { color: var(--good); }
+  .feedback.incorrect .feedback-tag { color: var(--bad); }
+  .feedback-body code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    background: var(--bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--code);
+  }
+  .answer-key {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-dim);
+    margin-top: 6px;
+  }
+  .answer-key strong { color: var(--ink); }
+
+  /* SCORE PANEL */
+  .score-panel {
+    position: sticky;
+    top: 16px;
+    z-index: 10;
+    background: var(--bg-elev);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    display: none;
+    backdrop-filter: blur(8px);
+  }
+  .score-panel.show { display: block; }
+  .score-panel h3 {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 500;
+  }
+  .score-bar {
+    height: 6px;
+    background: var(--bg);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .score-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--good));
+    transition: width 0.4s ease;
+  }
+  .topic-breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-dim);
+    margin-top: 8px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .wrap { padding: 32px 16px 64px; }
+    h1 { font-size: 32px; }
+    .q { padding: 20px; }
+    .topic-breakdown { grid-template-columns: 1fr; }
+  }
+
+  /* PRINT */
+  @media print {
+    .controls, .topics, .check, .score-panel { display: none !important; }
+  }
+
+  /* MISC */
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .footer span { color: var(--accent); }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--ink-dim);
+    font-style: italic;
+    font-family: var(--serif);
+    font-size: 18px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow">CS 240 // Programming in C // Final Practice</div>
+  <h1>One hundred questions for <em>study</em></h1>
+  <p class="subtitle">A curated practice quiz drawn from past CS 240 finals — GCC, file I/O, pointers, structs, bitwise ops, linked lists, trees, macros, memory layout. Two independent 100-question tests. Answer at your own pace; instant feedback per question.</p>
+</header>
+
+<div class="test-tabs" role="tablist">
+  <button class="test-tab active" data-test="1">Test 1</button>
+  <button class="test-tab" data-test="2">Test 2</button>
+</div>
+
+<div class="controls">
+  <div class="stat">Answered <strong id="answered-count">0</strong>/100</div>
+  <div class="stat">Correct <strong class="good" id="correct-count">0</strong></div>
+  <div class="stat">Incorrect <strong class="bad" id="incorrect-count">0</strong></div>
+  <div class="spacer"></div>
+  <button class="btn" id="reveal-all-btn">Reveal All Answers</button>
+  <button class="btn" id="reset-btn">Reset Quiz</button>
+  <button class="btn primary" id="grade-all-btn">Grade All</button>
+</div>
+
+<div class="topics" id="topics"></div>
+
+<div class="score-panel" id="score-panel">
+  <h3>Results</h3>
+  <div class="score-bar"><div class="score-fill" id="score-fill" style="width:0%"></div></div>
+  <div class="stat" id="score-text">—</div>
+  <div class="topic-breakdown" id="topic-breakdown"></div>
+</div>
+
+<main id="quiz"></main>
+
+<div class="footer">
+  Built for late-night studying. <span>Boiler Up.</span>
+</div>
+
+</div>
+
+<script>
+/* ============================================================
+   QUESTION BANK — 100 questions
+   types: 'mc' (multiple choice), 'tf' (true/false), 'short' (text)
+   For 'short', answers is an array of acceptable strings
+   (case-insensitive, whitespace-tolerant). Match function below.
+   ============================================================ */
+
+const QUESTIONS = [
+  // ============ COMPILATION & GCC (1-15) ============
+  {
+    id: 1, topic: 'Compilation', type: 'mc',
+    q: 'Which of the following correctly orders the stages of GCC compilation?',
+    options: [
+      'Preprocessing → Linking → Compilation → Assembly',
+      'Preprocessing → Compilation → Assembly → Linking',
+      'Compilation → Preprocessing → Assembly → Linking',
+      'Assembly → Preprocessing → Compilation → Linking'
+    ],
+    answer: 1,
+    explain: 'The four stages in order: preprocessing (-E), compilation to assembly (-S), assembly to object file (-c), then linking. Each later flag stops at that stage.'
+  },
+  {
+    id: 2, topic: 'Compilation', type: 'mc',
+    q: 'Which GCC flag stops compilation after the preprocessing stage?',
+    options: ['-S', '-E', '-c', '-O0'],
+    answer: 1,
+    explain: '-E runs only the preprocessor. -S stops after compilation to assembly. -c stops after producing the .o file (no linking).'
+  },
+  {
+    id: 3, topic: 'Compilation', type: 'tf',
+    q: 'The -S GCC flag will generate an executable.',
+    answer: false,
+    explain: '-S stops after producing assembly (.s files). It does not produce an object file, let alone an executable.'
+  },
+  {
+    id: 4, topic: 'Compilation', type: 'short',
+    q: 'Write the GCC flag that turns warnings into errors.',
+    answers: ['-Werror'],
+    explain: '-Werror promotes any warning into a hard error so the build fails.'
+  },
+  {
+    id: 5, topic: 'Compilation', type: 'tf',
+    q: 'Compiling with both -Wall and -Werror will treat all warnings as errors.',
+    answer: true,
+    explain: '-Wall enables a broad set of warnings; -Werror promotes warnings (those enabled) to errors. Together, all enabled warnings become errors.'
+  },
+  {
+    id: 6, topic: 'Compilation', type: 'tf',
+    q: 'The GCC flags -std=c90 and -ansi are functionally equivalent.',
+    answer: true,
+    explain: '-ansi is an alias for -std=c90 in C mode (and -std=c++03 in C++ mode).'
+  },
+  {
+    id: 7, topic: 'Compilation', type: 'mc',
+    q: 'Which optimization is NOT typically included with -O3?',
+    options: [
+      'Aggressive function inlining',
+      'Vectorization of loops',
+      'Full debugging information generation',
+      'Code motion to reduce runtime overhead'
+    ],
+    answer: 2,
+    explain: 'Optimization flags do not generate debug info — that is what -g is for. -O3 enables aggressive inlining, vectorization, and code motion.'
+  },
+  {
+    id: 8, topic: 'Compilation', type: 'tf',
+    q: 'The -O flag in GCC tries to reduce code size and execution time without doing optimizations that significantly increase compilation time.',
+    answer: true,
+    explain: '-O (equivalent to -O1) does light optimization, intentionally avoiding the long compile times of -O2/-O3.'
+  },
+  {
+    id: 9, topic: 'Compilation', type: 'mc',
+    q: 'In GCC, what is the primary effect of compiling with -fPIC?',
+    options: [
+      'Forces all function calls to be inlined',
+      'Enables Production Intermediate Code',
+      'Makes code position-independent (suitable for shared libraries)',
+      'Enables additional warnings'
+    ],
+    answer: 2,
+    explain: '-fPIC = Position Independent Code. Required for code that goes into a shared library (.so), since the library may be loaded at any address.'
+  },
+  {
+    id: 10, topic: 'Compilation', type: 'tf',
+    q: 'The -g flag prevents most optimizations from -O2.',
+    answer: false,
+    explain: '-g only adds debug information; it does not disable optimizations. You can combine -O2 -g (debug info will be present but optimized code may be hard to step through).'
+  },
+  {
+    id: 11, topic: 'Compilation', type: 'short',
+    q: 'Write a single GCC command to compile purdue.c (which #includes up.h) using the C17 standard with warnings as errors, producing an executable named boilermaker.',
+    answers: [
+      'gcc -std=c17 -Wall -Werror -o boilermaker purdue.c',
+      'gcc -Wall -Werror -std=c17 -o boilermaker purdue.c',
+      'gcc -o boilermaker -std=c17 -Wall -Werror purdue.c',
+      'gcc purdue.c -std=c17 -Wall -Werror -o boilermaker',
+      'gcc -std=c17 -Werror -Wall -o boilermaker purdue.c',
+      'gcc -Werror -Wall -std=c17 -o boilermaker purdue.c'
+    ],
+    explain: 'You only list .c files (not headers). -Wall is conventional with -Werror so there are warnings to promote. Order of flags is flexible.'
+  },
+  {
+    id: 12, topic: 'Compilation', type: 'tf',
+    q: 'Object files allow incremental compilation, reducing the time to rebuild large applications.',
+    answer: true,
+    explain: 'Compiling each .c to its own .o lets you only recompile files that changed; the linker then re-combines old and new objects.'
+  },
+  {
+    id: 13, topic: 'Compilation', type: 'mc',
+    q: 'Linking:',
+    options: [
+      'Combines compiled object files together, producing an executable',
+      'Produces machine code from source code',
+      'Connects sockets together',
+      'Resolves macros and #include directives'
+    ],
+    answer: 0,
+    explain: 'The linker combines .o files (and libraries) into a final executable, resolving symbol references between them.'
+  },
+  {
+    id: 14, topic: 'Compilation', type: 'short',
+    q: 'Write the GCC command to compile lookup.c into lookup.o for use in building a shared library, with no linker errors.',
+    answers: [
+      'gcc -c -fPIC lookup.c',
+      'gcc -fPIC -c lookup.c',
+      'gcc -c -fPIC lookup.c -o lookup.o',
+      'gcc -fPIC -c lookup.c -o lookup.o',
+      'gcc -c -fpic lookup.c',
+      'gcc -fpic -c lookup.c'
+    ],
+    explain: '-c stops at object file. -fPIC makes the code position-independent, which is required for inclusion in a shared library.'
+  },
+  {
+    id: 15, topic: 'Compilation', type: 'tf',
+    q: 'The ar command is used to create shared libraries.',
+    answer: false,
+    explain: 'ar creates static libraries (.a archives). Shared libraries (.so) are produced by gcc with -shared.'
+  },
+
+  // ============ FILE I/O (16-30) ============
+  {
+    id: 16, topic: 'File I/O', type: 'mc',
+    q: 'Which mode opens a NEW binary file for both reading and writing?',
+    options: ['"r+"', '"rb"', '"wb+"', '"rb+"'],
+    answer: 2,
+    explain: '"wb+" creates the file if it does not exist (or truncates it) and opens it for both read and write in binary mode. "rb+" requires the file to already exist.'
+  },
+  {
+    id: 17, topic: 'File I/O', type: 'mc',
+    q: 'Which call is functionally equivalent to <code>rewind(fp)</code>?',
+    options: [
+      'fseek(SEEK_SET, 0, fp)',
+      'fseek(fp, 0, SEEK_SET)',
+      'fseek(SEEK_END, 0, fp)',
+      'fseek(fp, 0, SEEK_END)'
+    ],
+    answer: 1,
+    explain: 'The signature is fseek(FILE *stream, long offset, int whence). rewind() seeks to the beginning, equivalent to offset 0 from SEEK_SET.'
+  },
+  {
+    id: 18, topic: 'File I/O', type: 'mc',
+    q: 'When does <code>fseek</code> return -1?',
+    options: [
+      'Only when the file stream passed in is invalid',
+      'Whenever the requested offset is zero',
+      'If the requested repositioning operation fails',
+      'Whenever the target position is past end-of-file'
+    ],
+    answer: 2,
+    explain: 'fseek returns 0 on success and -1 on failure (for any reason — invalid stream, unseekable stream, etc.). It does not fail just because offset is 0 or past EOF.'
+  },
+  {
+    id: 19, topic: 'File I/O', type: 'mc',
+    q: 'Given that <code>out.txt</code> does not currently exist, what is printed?<pre class="code">FILE *fp = fopen("out.txt", "w+");\nfprintf(fp, "Hello World");\nprintf("%lu\\n", ftell(fp));</pre>',
+    options: ['10', '11', '12', 'Undefined behavior'],
+    answer: 1,
+    explain: '"Hello World" is 11 characters (no NUL written by fprintf). After writing, the position is at 11.'
+  },
+  {
+    id: 20, topic: 'File I/O', type: 'tf',
+    q: 'fclose() will NOT produce a segmentation violation if a NULL pointer is passed in.',
+    answer: false,
+    explain: 'False — fclose(NULL) is undefined behavior per the C standard, and on glibc/Linux it typically does segfault. Compare with free(NULL), which IS defined as a safe no-op. Always set FILE pointers to NULL after fclose so you don\'t accidentally close them twice.'
+  },
+  {
+    id: 21, topic: 'File I/O', type: 'tf',
+    q: 'clearerr() clears the end-of-file and error indicators for the stream pointed to by a file pointer.',
+    answer: true,
+    explain: 'clearerr(FILE *) clears both the EOF and error flags for the given stream.'
+  },
+  {
+    id: 22, topic: 'File I/O', type: 'short',
+    q: 'How many bytes does <code>fread(&my_data, 16, 2, fp);</code> attempt to read? (number only)',
+    answers: ['32', '32 bytes'],
+    explain: 'fread(ptr, size, nmemb, fp) reads nmemb items of size bytes each. 16 × 2 = 32 bytes.'
+  },
+  {
+    id: 23, topic: 'File I/O', type: 'mc',
+    q: 'Why does fwrite require passing a reference (address) of variables, but fprintf does not?',
+    options: [
+      'fwrite is for binary files; fprintf is for text. Pure historical convention.',
+      'fwrite copies raw bytes from a memory address, while fprintf reads its arguments by value through varargs.',
+      'fprintf automatically takes addresses of its arguments internally.',
+      'fwrite cannot use va_args because of how the function was designed.'
+    ],
+    answer: 1,
+    explain: 'fwrite needs to know WHERE the bytes live so it can copy them out raw. fprintf is variadic and consumes its values directly off the call stack/registers.'
+  },
+  {
+    id: 24, topic: 'File I/O', type: 'tf',
+    q: 'printf returns the number of characters written to stdout, including the NUL terminator.',
+    answer: false,
+    explain: 'printf returns the number of characters printed, NOT counting the trailing NUL (and there is no trailing NUL in the output anyway).'
+  },
+  {
+    id: 25, topic: 'File I/O', type: 'mc',
+    q: 'Which statement about EOF is true?',
+    options: [
+      'feof returns non-zero as soon as the last valid byte of the file is read',
+      'feof only returns non-zero AFTER a read operation attempts to read past the end of the file',
+      'EOF is always defined as -1',
+      'feof and ferror can never both be non-zero at the same time'
+    ],
+    answer: 1,
+    explain: 'feof is set only after a read fails because of end-of-file. It is NOT set when you reach the last byte; you must try to read past it.'
+  },
+  {
+    id: 26, topic: 'File I/O', type: 'mc',
+    q: 'Given <code>char buf[8];</code> and an unknown-length non-whitespace line, which fscanf reads safely AND NUL-terminates?',
+    options: [
+      'fscanf(fp, "%8s", buf);',
+      'fscanf(fp, "%7s", buf);',
+      'fscanf(fp, "%7c", buf);',
+      'fscanf(fp, "%7s", buf + 1);'
+    ],
+    answer: 1,
+    explain: 'For %s, the field width is the max characters read; the function then writes a NUL. With buf[8], width 7 leaves room for the NUL. %c does not NUL-terminate.'
+  },
+  {
+    id: 27, topic: 'File I/O', type: 'tf',
+    q: 'The field width for %s in printf controls the MAXIMUM number of characters printed, truncating longer strings.',
+    answer: false,
+    explain: 'For printf, field width is the MINIMUM (pads with spaces). To truncate, use the precision: %.5s. Easy to confuse with scanf, where the width DOES limit input length.'
+  },
+  {
+    id: 28, topic: 'File I/O', type: 'tf',
+    q: 'sscanf NUL-terminates strings written via the %s specifier.',
+    answer: true,
+    explain: 'Like fscanf and scanf, sscanf writes a terminating NUL after a %s match.'
+  },
+  {
+    id: 29, topic: 'File I/O', type: 'tf',
+    q: 'fwrite does not require the memory addresses of the variables being written.',
+    answer: false,
+    explain: 'fwrite specifically takes a pointer to the source buffer — it copies raw bytes from that address.'
+  },
+  {
+    id: 30, topic: 'File I/O', type: 'short',
+    q: 'Write the fseek() call that moves a file pointer fp to the 12th integer in a binary file of integers (0-indexed: skip 11 integers).',
+    answers: [
+      'fseek(fp, 11 * sizeof(int), SEEK_SET);',
+      'fseek(fp,11*sizeof(int),SEEK_SET);',
+      'fseek(fp, sizeof(int) * 11, SEEK_SET);',
+      'fseek(fp, 11*sizeof(int), SEEK_SET)',
+      'fseek(fp, 11 * sizeof(int), SEEK_SET)'
+    ],
+    explain: 'To land on the 12th integer (index 11), seek 11 ints worth of bytes from the start.'
+  },
+
+  // ============ STRINGS (31-35) ============
+  {
+    id: 31, topic: 'Strings', type: 'mc',
+    q: 'On a 64-bit system, what does this print?<pre class="code">char word[] = {\'A\', \'0\', \'B\', 0, \'C\', \'\\0\'};\nprintf("%lu\\n", strlen(word));</pre>',
+    options: ['1', '3', '4', 'Compilation error'],
+    answer: 1,
+    explain: 'strlen counts up to but not including the first NUL. The fourth element is 0 (NUL), so length is 3.'
+  },
+  {
+    id: 32, topic: 'Strings', type: 'tf',
+    q: 'strcmp stops comparing when it encounters the NUL terminator in either string.',
+    answer: true,
+    explain: 'strcmp halts at the first differing byte OR when either string\'s NUL is reached.'
+  },
+  {
+    id: 33, topic: 'Strings', type: 'tf',
+    q: 'The number of characters <code>printf("%s", str)</code> prints depends on the size of the array AND the NUL terminator.',
+    answer: false,
+    explain: '%s prints up to the first NUL terminator only. The array\'s capacity is irrelevant; printf has no idea how big the array is.'
+  },
+  {
+    id: 34, topic: 'Strings', type: 'tf',
+    q: 'All strings initialized with double quotes have a NUL terminator.',
+    answer: true,
+    explain: 'String literals like "hello" automatically include a trailing \\0.'
+  },
+  {
+    id: 35, topic: 'Strings', type: 'tf',
+    q: 'Using the name of an array of characters decays to the same type as a pointer to a character.',
+    answer: true,
+    explain: 'In most expression contexts, an array name decays to a pointer to its first element (char[] → char *). Exceptions: sizeof, &, and string literal initializers.'
+  },
+
+  // ============ MEMORY & POINTERS (36-50) ============
+  {
+    id: 36, topic: 'Memory', type: 'tf',
+    q: 'The heap grows upwards, from lower to higher memory addresses.',
+    answer: true,
+    explain: 'The heap typically grows toward higher addresses; the stack typically grows toward lower addresses. They grow toward each other.'
+  },
+  {
+    id: 37, topic: 'Memory', type: 'tf',
+    q: 'A variable defined before another in source code will appear first (at a higher stack address) in the function\'s stack frame.',
+    answer: false,
+    explain: 'There\'s no guaranteed order. Compilers may reorder, pad, or omit locals via optimization. Source order does not dictate stack layout.'
+  },
+  {
+    id: 38, topic: 'Memory', type: 'mc',
+    q: 'Where is the storage for <code>static int x;</code> declared inside a function?',
+    options: [
+      'Stack',
+      'Heap',
+      'Global variables segment (.data / .bss)',
+      'Code segment (.text)'
+    ],
+    answer: 2,
+    explain: 'static locals have static storage duration — they live in the same .data/.bss segment as globals, not on the stack.'
+  },
+  {
+    id: 39, topic: 'Memory', type: 'mc',
+    q: 'Given an int array <code>p</code> and <code>q = p + 4</code> on a 64-bit system, the byte distance from <code>p</code> to <code>q</code> is:',
+    options: ['0', '4', '8', '16'],
+    answer: 3,
+    explain: 'Pointer arithmetic scales by the pointee size. sizeof(int) is 4, so p+4 is 16 bytes ahead.'
+  },
+  {
+    id: 40, topic: 'Memory', type: 'tf',
+    q: 'You can assign a pointer to an array of the same type.',
+    answer: false,
+    explain: 'You can assign an array to a pointer (the array decays). You CANNOT assign anything to an array name — arrays are not modifiable lvalues.'
+  },
+  {
+    id: 41, topic: 'Memory', type: 'tf',
+    q: 'A void pointer can be directly dereferenced without a typecast.',
+    answer: false,
+    explain: 'void * has no associated type — the compiler doesn\'t know how many bytes to read or how to interpret them. You must cast first.'
+  },
+  {
+    id: 42, topic: 'Memory', type: 'tf',
+    q: 'Any const declaration can be modified.',
+    answer: true,
+    explain: 'True — const in C is advisory. The compiler will reject direct assignment (e.g. x = 5 when x is const), but you can take its address, cast away const, and write through the pointer: *((int*)&x) = 10. This works on stack-allocated const variables. The catch: a const that gets placed in read-only memory (.rodata, e.g. a const file-scope global with an initializer) will typically segfault on write — the OS, not the language, enforces the read-only-ness there. Either way, the const qualifier itself does not prevent modification at runtime.'
+  },
+  {
+    id: 43, topic: 'Memory', type: 'short',
+    q: 'Define a variable named <code>my_var</code> that is a pointer to an integer whose POINTER cannot be modified (the address it holds is fixed).',
+    answers: [
+      'int * const my_var;',
+      'int *const my_var;',
+      'int*const my_var;',
+      'int * const my_var',
+      'int *const my_var',
+      'int*const my_var'
+    ],
+    explain: '"int * const my_var" — the const applies to the pointer itself. Read right-to-left: my_var is a const pointer to int. Compare to "const int *my_var" (pointer to const int).'
+  },
+  {
+    id: 44, topic: 'Memory', type: 'tf',
+    q: 'A dereferenced function pointer will decay back into a function pointer if used as a pointer.',
+    answer: true,
+    explain: 'Function names and dereferenced function pointers automatically decay to function pointers in most contexts. *func == func == &func when calling.'
+  },
+  {
+    id: 45, topic: 'Memory', type: 'tf',
+    q: 'Passing a NULL pointer as an argument to free() will produce a segmentation fault.',
+    answer: false,
+    explain: 'free(NULL) is explicitly defined as a no-op by the C standard.'
+  },
+  {
+    id: 46, topic: 'Memory', type: 'short',
+    q: 'In a single line, dynamically allocate a 2D array of integers named <code>array</code> with 100 rows and 400 columns, initialized to zero.',
+    answers: [
+      'int (*array)[400] = calloc(100, sizeof(*array));',
+      'int (*array)[400] = calloc(100, sizeof(int[400]));',
+      'int (*array)[400] = calloc(100, 400 * sizeof(int));',
+      'int (*array)[400] = calloc(100*400, sizeof(int));',
+      'int (*array)[400] = calloc(40000, sizeof(int));'
+    ],
+    explain: 'A pointer-to-array-of-400-ints, calloc\'d for 100 of them. calloc zero-initializes. Other valid forms exist (e.g. allocating row pointers separately) but the contiguous form is most idiomatic.'
+  },
+  {
+    id: 47, topic: 'Memory', type: 'mc',
+    q: 'What is the value displayed?<pre class="code">int *increase() {\n  static int x;\n  x++;\n  return &x;\n}\nvoid decrease(int *z) { z--; }\nint main() {\n  int *y = increase();\n  increase();\n  decrease(y);\n  increase();\n  printf("%d\\n", *y);\n}</pre>',
+    options: ['1', '2', '3', 'Undefined behavior — pointer to stack returned'],
+    answer: 2,
+    explain: 'x is static, so &x is valid forever. increase is called 3 times → x=3. decrease only modifies its local copy of the pointer (pass-by-value), so y is unchanged.'
+  },
+  {
+    id: 48, topic: 'Memory', type: 'short',
+    q: 'What does ASLR stand for?',
+    answers: [
+      'address space layout randomization',
+      'address-space layout randomization',
+      'address space layout randomisation'
+    ],
+    explain: 'Address Space Layout Randomization — randomizes the base addresses of stack, heap, and shared libraries to defeat memory-corruption exploits.'
+  },
+  {
+    id: 49, topic: 'Memory', type: 'short',
+    q: 'Name one mitigation that helps protect against buffer overflow attacks. (one word/short phrase)',
+    answers: [
+      'stack canary', 'stack canaries', 'canary', 'canaries',
+      'aslr', 'address space layout randomization',
+      'nx bit', 'nx', 'no-execute', 'no execute', 'dep', 'data execution prevention',
+      'stack protector', '-fstack-protector', 'fortify_source', '_fortify_source'
+    ],
+    explain: 'Common answers: stack canaries (stack guard values that are checked before return), ASLR, the NX bit / DEP (non-executable stack), or compiler flags like -fstack-protector and _FORTIFY_SOURCE.'
+  },
+  {
+    id: 50, topic: 'Memory', type: 'short',
+    q: 'Write a function named <code>my_realloc</code> with prototype <code>void my_realloc(int **ptr, size_t new_size)</code> that resizes a heap allocation. Set the pointer to NULL on failure. (Provide the function body — show your code in one piece.)',
+    answers: [
+      'void my_realloc(int **ptr, size_t new_size) { int *tmp = realloc(*ptr, new_size); if (!tmp) { free(*ptr); *ptr = NULL; } else { *ptr = tmp; } }',
+      'GRADE_MANUAL'
+    ],
+    explain: 'Key idea: use realloc to a TEMP pointer first. If realloc returns NULL, free the original (or leave it — the original pointer is still valid). Then set *ptr accordingly. Never assign realloc\'s result directly to *ptr — you\'d leak on failure.',
+    manual: true
+  },
+
+  // ============ STRUCTS / UNIONS / ENUMS (51-60) ============
+  {
+    id: 51, topic: 'Structs', type: 'mc',
+    q: 'Given a structure with fields in this order: a structure pointer, a character pointer, and a long. What is the size on a 32-bit system?',
+    options: ['8', '12', '16', '20'],
+    answer: 1,
+    explain: 'On 32-bit: pointers are 4 bytes, long is 4 bytes. 4+4+4 = 12, all naturally aligned, no padding needed.'
+  },
+  {
+    id: 52, topic: 'Structs', type: 'mc',
+    q: 'Given a UNION with fields in this order: an integer, a structure pointer, and a character. What is the size on a 64-bit system?',
+    options: ['4', '8', '13', '16'],
+    answer: 1,
+    explain: 'A union\'s size is at least its largest member (rounded up to alignment). On 64-bit, struct pointer = 8 bytes, which dominates. Result: 8.'
+  },
+  {
+    id: 53, topic: 'Structs', type: 'mc',
+    q: 'Required alignment to embed this struct as a member of another struct on 64-bit?<pre class="code">struct x {\n  int x;\n  long y;\n  char z[3];\n};</pre>',
+    options: ['8', '10', '12', '16'],
+    answer: 0,
+    explain: 'A struct\'s alignment equals the strictest alignment of any member. long has 8-byte alignment on 64-bit, so the struct must be 8-byte aligned.'
+  },
+  {
+    id: 54, topic: 'Structs', type: 'tf',
+    q: 'A typedef of an anonymous structure can have internal pointers to its own type using the newly-defined type name.',
+    answer: false,
+    explain: 'At the point of the field declaration the typedef name does not yet exist. You need a tag name (e.g. struct node *next) inside the definition for self-referential pointers.'
+  },
+  {
+    id: 55, topic: 'Structs', type: 'short',
+    q: 'Given <code>struct my_struct ms = {0, 0};</code>, write a single line that uses a compound literal to assign 5 and 12 to its two integer fields.',
+    answers: [
+      'ms = (struct my_struct){5, 12};',
+      'ms = (struct my_struct) {5, 12};',
+      'ms = (struct my_struct){ 5, 12 };',
+      'ms = (struct my_struct){.x = 5, .y = 12};',
+      'ms=(struct my_struct){5,12};'
+    ],
+    explain: 'Compound literal syntax: (type){...}. Casts an inline initializer to the right type so it can be assigned.'
+  },
+  {
+    id: 56, topic: 'Structs', type: 'short',
+    q: 'Rewrite <code>(*p).x</code> using the more common pointer-to-struct member-access syntax.',
+    answers: ['p->x', 'p -> x'],
+    explain: 'The arrow operator p->x is equivalent to (*p).x — it dereferences and accesses in one step.'
+  },
+  {
+    id: 57, topic: 'Structs', type: 'tf',
+    q: 'For a struct to reduce its memory usage, its members can be arranged in non-decreasing byte size order.',
+    answer: false,
+    explain: 'You want NON-INCREASING (largest first) — that minimizes padding. Largest-first packs internal alignment tightly.'
+  },
+  {
+    id: 58, topic: 'Structs', type: 'tf',
+    q: 'Members of an enum default to integer values 0, 1, 2, ... unless explicitly assigned.',
+    answer: true,
+    explain: 'Default first value is 0, then each next member is previous + 1, unless overridden.'
+  },
+  {
+    id: 59, topic: 'Structs', type: 'short',
+    q: 'Write a single declaration of an enum named <code>essentials</code> with members NONE, OWL, WAND, BROOM, LETTER such that NONE = 0 and each subsequent member is a distinct increasing power of two starting from the least significant bit.',
+    answers: [
+      'enum essentials { NONE = 0, OWL = 1, WAND = 2, BROOM = 4, LETTER = 8 };',
+      'enum essentials {NONE=0,OWL=1,WAND=2,BROOM=4,LETTER=8};',
+      'enum essentials { NONE = 0, OWL = 1 << 0, WAND = 1 << 1, BROOM = 1 << 2, LETTER = 1 << 3 };',
+      'enum essentials {NONE = 0, OWL = 1 << 0, WAND = 1 << 1, BROOM = 1 << 2, LETTER = 1 << 3};',
+      'enum essentials { NONE=0, OWL=1, WAND=2, BROOM=4, LETTER=8 };',
+      'enum essentials {NONE = 0, OWL = 1, WAND = 2, BROOM = 4, LETTER = 8};'
+    ],
+    explain: 'Powers of two: 1, 2, 4, 8 (so each is a single bit). Useful as flag values that can be OR\'d together.'
+  },
+  {
+    id: 60, topic: 'Structs', type: 'short',
+    q: 'Use typedef to define <code>node_t</code> as an alias for the existing <code>struct node</code>.',
+    answers: [
+      'typedef struct node node_t;',
+      'typedef struct node node_t ;',
+      'typedef  struct node node_t;'
+    ],
+    explain: 'Standard form: typedef <existing-type> <new-name>;'
+  },
+
+  // ============ BITWISE (61-67) ============
+  {
+    id: 61, topic: 'Bitwise', type: 'tf',
+    q: 'The expression <code>x = x &lt;&lt; 3</code> multiplies x by 8.',
+    answer: true,
+    explain: 'A left shift by n multiplies by 2ⁿ (for unsigned or non-overflowing signed values). 2³ = 8.'
+  },
+  {
+    id: 62, topic: 'Bitwise', type: 'mc',
+    q: 'Result of these operations?<pre class="code">char c = 0;\nc = ((1 << 3) - 1) ^ ((1 << 2) - 1);</pre>',
+    options: ['0000 0100', '0001 1111', '0000 0111', '0000 0010'],
+    answer: 0,
+    explain: '(1<<3)-1 = 7 = 0b00000111. (1<<2)-1 = 3 = 0b00000011. XOR = 0b00000100 = 4.'
+  },
+  {
+    id: 63, topic: 'Bitwise', type: 'short',
+    q: 'Write a function <code>toggle_bit</code> taking <code>unsigned long val</code> and <code>int pos</code>, returning the value with bit at position pos flipped (using bitwise ops).',
+    answers: [
+      'unsigned long toggle_bit(unsigned long val, int pos) { return val ^ (1UL << pos); }',
+      'unsigned long toggle_bit(unsigned long val, int pos) { return val ^ ((unsigned long)1 << pos); }',
+      'GRADE_MANUAL'
+    ],
+    explain: 'XOR with a one-hot mask flips that bit while leaving the rest unchanged. Use 1UL to ensure the mask is wide enough on a 64-bit system.',
+    manual: true
+  },
+  {
+    id: 64, topic: 'Bitwise', type: 'tf',
+    q: 'A program can detect endianness at runtime by writing 0x01 to an unsigned int and reading the first byte via an unsigned char *.',
+    answer: true,
+    explain: 'On little-endian, the low byte (0x01) sits at the lowest address — so *(unsigned char*)&x is 1. On big-endian, it would be 0.'
+  },
+  {
+    id: 65, topic: 'Bitwise', type: 'tf',
+    q: 'In a little-endian system, the least significant byte of a multi-byte value is stored at the lowest memory address.',
+    answer: true,
+    explain: 'That is essentially the definition of little-endian.'
+  },
+  {
+    id: 66, topic: 'Bitwise', type: 'mc',
+    q: 'After these operations, what is the value of flag?<pre class="code">enum { F_READ=1<<0, F_WRITE=1<<1, F_EXEC=1<<2 };\nint flags = F_READ | F_EXEC;\nflags ^= F_EXEC;\nflags |= F_WRITE;</pre>',
+    options: ['0', '1', '3', '7'],
+    answer: 2,
+    explain: 'Start: 101 (READ|EXEC = 5). XOR with EXEC clears EXEC → 001. OR WRITE sets WRITE → 011 = 3.'
+  },
+  {
+    id: 67, topic: 'Bitwise', type: 'mc',
+    q: 'After this code, what is the value of <code>y</code>?<pre class="code">int x = 0b00101100;\nx |= (1 << 0);\nx &= ~(1 << 3);\nint y = (x >> 2) & 1;</pre>',
+    options: ['0', '1', '3', '7'],
+    answer: 1,
+    explain: 'Start x=0b00101100. OR bit 0 → 0b00101101. AND ~bit3 → 0b00100101. Shift right 2 → 0b00001001. AND 1 → 1.'
+  },
+
+  // ============ MACROS (68-72) ============
+  {
+    id: 68, topic: 'Macros', type: 'tf',
+    q: '<code>#define SQR(x) x*x</code> will correctly compute the square of its argument for any expression.',
+    answer: false,
+    explain: 'SQR(a+1) expands to a+1*a+1 = a + a + 1 (because of precedence). Always wrap macro args AND the whole body in parens: ((x)*(x)).'
+  },
+  {
+    id: 69, topic: 'Macros', type: 'mc',
+    q: 'What is printed?<pre class="code">#define INC(x) x + 1\n#define MUL(a,b) a * b\nint main() {\n  printf("%d\\n", MUL(INC(2), INC(3)));\n}</pre>',
+    options: ['6', '8', '9', '12'],
+    answer: 0,
+    explain: 'Macros are textual substitution with NO automatic parens. MUL(INC(2), INC(3)) expands literally to "INC(2) * INC(3)" → "2 + 1 * 3 + 1". By operator precedence (* binds tighter than +), this evaluates as 2 + (1*3) + 1 = 6. This is exactly why production macros must wrap both arguments AND the body in parens — e.g. #define MUL(a,b) ((a)*(b)).'
+  },
+  {
+    id: 70, topic: 'Macros', type: 'mc',
+    q: 'Which statement about macros is FALSE?',
+    options: [
+      'Macros are replaced by their values during the preprocessing stage',
+      'Macros can take arguments, similar to functions',
+      'Macros are type-checked by the compiler',
+      'Macros can span multiple lines using the \\ character'
+    ],
+    answer: 2,
+    explain: 'Macros are pure textual substitution — the preprocessor has no notion of types, so no type checking occurs. (Note: D uses backslash, not forward slash.)'
+  },
+  {
+    id: 71, topic: 'Macros', type: 'mc',
+    q: 'What is the main purpose of these directives in a header file?<pre class="code">#ifndef MY_H\n#define MY_H\n/* declarations */\n#endif</pre>',
+    options: [
+      'Speeds up compilation by enabling optimization',
+      'Prevents the header from being included more than once during compilation of a translation unit',
+      'Ensures the header is only included in main.c',
+      'Automatically links the declared functions'
+    ],
+    answer: 1,
+    explain: 'This is an include guard. It prevents redefinition errors when a header gets transitively #included multiple times in the same translation unit.'
+  },
+  {
+    id: 72, topic: 'Macros', type: 'short',
+    q: 'Write a macro named <code>ABS</code> that returns the absolute value of its argument.',
+    answers: [
+      '#define ABS(x) ((x) < 0 ? -(x) : (x))',
+      '#define ABS(x) ((x)<0?-(x):(x))',
+      '#define ABS(x) ( ((x) < 0) ? -(x) : (x) )',
+      '#define ABS(x) (((x) < 0) ? -(x) : (x))',
+      '#define ABS(x)  ((x) < 0 ? -(x) : (x))',
+      '#define ABS(x) ((x)>=0?(x):-(x))',
+      '#define ABS(x) ((x) >= 0 ? (x) : -(x))'
+    ],
+    explain: 'Wrap x in parens both times AND wrap the whole expression in parens to avoid precedence surprises.'
+  },
+
+  // ============ LINKED LISTS (73-83) ============
+  {
+    id: 73, topic: 'Linked Lists', type: 'mc',
+    q: 'Maximum number of pointers that need to be modified in an EFFICIENT swap of two adjacent doubly-linked-list nodes (just the pointer count, ignoring temp variables)?',
+    options: ['2', '4', '6', '8'],
+    answer: 2,
+    explain: 'Six pointer updates: the prev/next of each node in question, plus the next of the node before A and the prev of the node after B. Some lists need fewer if at boundaries.'
+  },
+  {
+    id: 74, topic: 'Linked Lists', type: 'mc',
+    q: 'After this code runs, what does the loop print?<pre class="code">struct node *p = malloc(3 * sizeof(*p));\np[0] = (struct node){1, NULL, &p[1]};\np[1] = (struct node){2, &p[0], &p[2]};\np[2] = (struct node){3, &p[1], NULL};\np[1].prev->next = p[1].next;\np[1].next->prev = p[1].prev;\np[2].next = &p[1];\np[1].prev = &p[2];\np[1].next = NULL;\nfor (struct node *cur = &p[0]; cur; cur = cur->next)\n  printf("%d ", cur->x);</pre>',
+    options: ['1 2 3', '1 3 2', '3 2 1', 'Crash'],
+    answer: 1,
+    explain: 'First the middle node is unlinked (1↔3). Then it\'s appended after 3, giving 1 → 3 → 2 → NULL.'
+  },
+  {
+    id: 75, topic: 'Trees', type: 'tf',
+    q: 'For ANY binary tree, an inorder traversal always prints the values in sorted order.',
+    answer: false,
+    explain: 'Only TRUE for binary SEARCH trees. A general binary tree has no ordering invariant.'
+  },
+  {
+    id: 76, topic: 'Trees', type: 'mc',
+    q: 'Given a binary tree node n, which expression correctly identifies a leaf node?',
+    options: [
+      'n && (n->left || n->right)',
+      'n == NULL',
+      '!n->left || !n->right',
+      'n && !n->left && !n->right'
+    ],
+    answer: 3,
+    explain: 'A leaf has no children. Need to check n is non-null first (to avoid NULL deref), then both children are NULL.'
+  },
+  {
+    id: 77, topic: 'Trees', type: 'tf',
+    q: 'A binary tree can be represented without using dynamic memory allocation.',
+    answer: true,
+    explain: 'You can store a tree in an array (heap-style indexing: children at 2i+1, 2i+2) or as a tree of static/automatic structs.'
+  },
+  {
+    id: 78, topic: 'Trees', type: 'mc',
+    q: 'Inorder traversal of this tree:<pre class="code">      8\n     / \\\n    3   10\n   / \\    \\\n  1   6   14\n     / \\  /\n    4   7 13</pre>',
+    options: [
+      '8 3 1 6 4 7 10 14 13',
+      '1 3 4 6 7 8 10 13 14',
+      '8 10 14 13 3 6 7 4 1',
+      '1 3 6 4 7 8 10 14 13'
+    ],
+    answer: 1,
+    explain: 'Inorder = left, root, right. For a BST it produces sorted output: 1, 3, 4, 6, 7, 8, 10, 13, 14.'
+  },
+  {
+    id: 79, topic: 'Trees', type: 'short',
+    q: 'Write a recursive function <code>void postfix(struct tree_node *root)</code> that prints each node\'s integer val followed by a space, in postfix (postorder) order. (Provide the full function.)',
+    answers: [
+      'void postfix(struct tree_node *root) { if (!root) return; postfix(root->left); postfix(root->right); printf("%d ", root->val); }',
+      'GRADE_MANUAL'
+    ],
+    explain: 'Postorder = left, right, root. Base case: NULL pointer returns. Recurse into both children, then print this node.',
+    manual: true
+  },
+  {
+    id: 80, topic: 'Linked Lists', type: 'tf',
+    q: 'When growing a singly linked list by APPENDING a new node, it is always safe to do <code>new->next = head; head = new;</code>',
+    answer: false,
+    explain: 'That\'s a PREPEND (insert at head). Appending requires walking to the tail first.'
+  },
+  {
+    id: 81, topic: 'Linked Lists', type: 'tf',
+    q: 'It is unsafe to return a pointer to a node that was declared as a local (non-static) variable inside a function.',
+    answer: true,
+    explain: 'The local lives on the stack. After the function returns, that memory may be overwritten — using the pointer is undefined behavior.'
+  },
+  {
+    id: 82, topic: 'Linked Lists', type: 'tf',
+    q: 'Even if an array and a linked list contain the same values in the same order, you can reliably compare two elements\' addresses to determine which comes first in BOTH structures.',
+    answer: false,
+    explain: 'Only true for arrays (contiguous memory). Linked-list nodes from malloc may be at any address — earlier nodes may have higher addresses than later nodes.'
+  },
+  {
+    id: 83, topic: 'Linked Lists', type: 'short',
+    q: 'Write a function <code>remove_tail</code> that takes <code>struct node **head</code> and removes/frees the tail of a doubly-linked list. Assert non-null inputs and non-empty list. (Provide full function.)',
+    answers: [
+      'void remove_tail(struct node **head) { assert(head); assert(*head); struct node *cur = *head; while (cur->next) cur = cur->next; if (cur->prev) cur->prev->next = NULL; else *head = NULL; free(cur); }',
+      'GRADE_MANUAL'
+    ],
+    explain: 'Walk to the tail. If it has a prev, null out prev->next. Otherwise the list had one node — set *head to NULL. Then free.',
+    manual: true
+  },
+
+  // ============ RECURSION & MEMORY LAYOUT (84-92) ============
+  {
+    id: 84, topic: 'Recursion', type: 'mc',
+    q: 'When <code>foo(3)</code> is called and the base case is reached, how many distinct stack frames exist for foo?<pre class="code">int foo(int n) {\n  int x = n;\n  if (n == 0) return x;\n  return x + foo(n - 1);\n}</pre>',
+    options: ['1', '2', '3', '4'],
+    answer: 3,
+    explain: 'foo(3), foo(2), foo(1), foo(0) — all four are simultaneously on the stack when foo(0) hits the base case. Each parent is paused waiting on its child.'
+  },
+  {
+    id: 85, topic: 'Recursion', type: 'tf',
+    q: 'Iterative implementations of a given algorithm are typically faster than their recursive counterparts.',
+    answer: true,
+    explain: 'Recursion adds function-call overhead (frame setup/teardown). For tail-recursive loops the compiler can sometimes optimize away the difference, but in general iteration wins.'
+  },
+  {
+    id: 86, topic: 'Memory Layout', type: 'mc',
+    q: 'Which line contains the return address?<pre class="code">void hello(int value) {\n  int local = 0xdecafbad;\n}\n1. 0x...e3c0: 00 00 00 00 00 00 00 00\n2. 0x...e3b8: d3 12 40 00 00 00 00 00\n3. 0x...e3b0: f0 7d da 11 fd 7f 00 00\n4. 0x...e3a8: e0 51 36 8e ad fb ca de\n5. 0x...e3a0: e0 12 40 00 00 00 00 00</pre>',
+    options: ['1', '2', '3', '4'],
+    answer: 1,
+    explain: 'Return addresses point into the .text segment, which on Linux x86-64 is typically near 0x400000. Line 2 (0x401243-ish) fits. Line 3 looks like a stack address (0x7f...), which is the saved frame pointer (rbp).'
+  },
+  {
+    id: 87, topic: 'Memory Layout', type: 'mc',
+    q: 'Given the same function <code>int x = 0x11223344;</code>, which stack-dump line holds x?<pre class="code">1: 0x...e378: ff fb eb bf 00 00 00 00\n2: 0x...e380: d9 e7 ff ff ff 7f 00 00\n3: 0x...e388: 64 00 00 00 44 33 22 11\n4: 0x...e390: a0 e3 ff ff ff 7f 00 00\n5: 0x...e398: 5e 11 40 00 00 00 00 00\n6: 0x...e3a0: 01 00 00 00 00 00 00 00\n7: 0x...e3a8: 90 cd d8 f7 ff 7f 00 00</pre>',
+    options: ['1', '2', '3', '4'],
+    answer: 2,
+    explain: 'On little-endian, 0x11223344 is stored byte-reversed: 44 33 22 11. That sequence appears in the right half of line 3.'
+  },
+  {
+    id: 88, topic: 'Memory Layout', type: 'mc',
+    q: 'What does <code>echo 0 &gt; /proc/sys/kernel/randomize_va_space</code> do (run as root)?',
+    options: [
+      'Disables ASLR',
+      'Enables ASLR',
+      'Clears the kernel log buffer',
+      'Changes the system hostname'
+    ],
+    answer: 0,
+    explain: '0 = ASLR off, 1 = conservative, 2 = full. Useful when debugging memory-corruption issues so addresses are reproducible.'
+  },
+  {
+    id: 89, topic: 'Memory Layout', type: 'tf',
+    q: 'A core file always contains the program\'s full memory.',
+    answer: false,
+    explain: 'Core dumps may be limited by ulimit -c, may exclude shared mappings, or may be filtered by /proc/[pid]/coredump_filter. They are also smaller than full RAM.'
+  },
+  {
+    id: 90, topic: 'Recursion', type: 'mc',
+    q: 'What does this print?<pre class="code">int r(int n) { return n ? n + r(n - 1) : 0; }\nint i(int n) { int s = 0; while (n) s += n--; return s; }\nprintf("%d %d\\n", r(3), i(3));</pre>',
+    options: ['3 3', '3 6', '6 3', '6 6'],
+    answer: 3,
+    explain: 'Both compute 3+2+1 = 6.'
+  },
+  {
+    id: 91, topic: 'Memory Layout', type: 'mc',
+    q: 'Where is the value of a local variable declared <code>static int x;</code> stored?',
+    options: [
+      'Stack',
+      'Heap',
+      '.data / .bss segment',
+      '.rodata / .text segment'
+    ],
+    answer: 2,
+    explain: 'static gives the variable static storage duration. Initialized → .data; zero-initialized or uninit → .bss.'
+  },
+  {
+    id: 92, topic: 'Recursion', type: 'tf',
+    q: 'An increase in stack frames is more costly than a loop iteration in terms of runtime overhead.',
+    answer: true,
+    explain: 'Function calls touch caller-save registers, set up frames, and may evict cache. A loop iteration is typically a few instructions.'
+  },
+
+  // ============ MISC & ADVANCED (93-100) ============
+  {
+    id: 93, topic: 'Misc', type: 'tf',
+    q: 'argv[argc] is NULL.',
+    answer: true,
+    explain: 'The C standard guarantees argv[argc] == NULL, which is sometimes used as a loop terminator.'
+  },
+  {
+    id: 94, topic: 'Misc', type: 'mc',
+    q: 'A program is run with at least one argument after the program name. Which statement is correct?',
+    options: [
+      'It is defined to modify argv[1][0]',
+      'argv[0] is always a valid path to the executable',
+      'argv has exactly argc elements total',
+      'argc does not count the program name'
+    ],
+    answer: 0,
+    explain: 'Per the C standard, the strings pointed to by argv are modifiable. argv[0] may be empty; argv has argc+1 elements (last is NULL); argc DOES count the program name.'
+  },
+  {
+    id: 95, topic: 'Misc', type: 'tf',
+    q: 'extern is used to define a variable.',
+    answer: false,
+    explain: 'extern DECLARES a variable (introduces a name with external linkage). The actual definition lives in exactly one translation unit.'
+  },
+  {
+    id: 96, topic: 'Misc', type: 'mc',
+    q: 'Why would you use volatile?',
+    options: [
+      'To prevent arithmetic on the variable',
+      'To ensure every read/write is actually performed as written, not optimized away',
+      'To store incoming data from a GPIO port',
+      'B and C are both correct'
+    ],
+    answer: 3,
+    explain: 'volatile tells the compiler the value can change outside its visibility (memory-mapped I/O, signal handlers, multi-threaded code) so it must not optimize loads/stores. GPIO is a classic use case.'
+  },
+  {
+    id: 97, topic: 'Misc', type: 'short',
+    q: 'Briefly describe what the <code>unsigned</code> keyword does.',
+    answers: [
+      'GRADE_MANUAL',
+      'unsigned',
+      'no negative values',
+      'positive only',
+      'cannot be negative',
+      'no sign bit',
+      'only non-negative',
+      'only positive'
+    ],
+    explain: 'unsigned restricts the type to non-negative values. It uses the sign bit as another data bit, doubling the maximum positive range. unsigned int can hold 0 to 2³²-1 instead of -2³¹ to 2³¹-1.',
+    manual: true
+  },
+  {
+    id: 98, topic: 'Misc', type: 'mc',
+    q: 'What does this print?<pre class="code">int main() {\n  FILE *fp = fopen("out.bin", "rb");\n  assert(fp);\n  printf("%lx\\n", (unsigned long)fp);\n}\n// compiled with: gcc -DNDEBUG=true -Wall -Werror</pre>Assume out.bin does not exist.',
+    options: [
+      '0',
+      'A valid memory address from fopen',
+      'Compilation error from -Werror',
+      'Assertion failure'
+    ],
+    answer: 0,
+    explain: 'fopen returns NULL when the file doesn\'t exist. With NDEBUG defined, assert is compiled to a no-op — so execution continues. printf prints the NULL pointer as 0.'
+  },
+  {
+    id: 99, topic: 'Misc', type: 'short',
+    q: 'In one short sentence: what does <code>socket()</code> do?',
+    answers: [
+      'GRADE_MANUAL',
+      'create a socket',
+      'creates a socket',
+      'creates an endpoint',
+      'create endpoint',
+      'creates a communication endpoint',
+      'creates network endpoint',
+      'returns a file descriptor for a socket',
+      'returns socket file descriptor',
+      'allocates a socket',
+      'creates a new socket'
+    ],
+    explain: 'socket() creates a communication endpoint and returns a file descriptor referring to it. Used for both clients and servers, before bind/listen/connect.',
+    manual: true
+  },
+  {
+    id: 100, topic: 'Misc', type: 'mc',
+    q: 'In a Makefile rule, what does <code>$^</code> represent?',
+    options: [
+      'The first prerequisite',
+      'The target name',
+      'All prerequisites of the rule',
+      'The most recently changed prerequisite'
+    ],
+    answer: 2,
+    explain: '$^ = all prerequisites. $< = first prerequisite. $@ = target name. $? = prereqs newer than the target.'
+  }
+];
+
+/* ============================================================
+   TEST 2 — 100 different questions covering the same concepts
+   ============================================================ */
+
+const QUESTIONS_2 = [
+  // ============ COMPILATION & GCC (1-15) ============
+  {
+    id: 1, topic: 'Compilation', type: 'mc',
+    q: 'Which GCC flag stops compilation after producing the object file (.o)?',
+    options: ['-E', '-S', '-c', '-o'],
+    answer: 2,
+    explain: '-c compiles to an object file but does not link. -E stops at preprocessing, -S stops at assembly, -o just names the output.'
+  },
+  {
+    id: 2, topic: 'Compilation', type: 'mc',
+    q: 'What does -O0 mean?',
+    options: ['Aggressive optimization', 'No optimization', 'Optimize for size', 'Optimize for debug only'],
+    answer: 1,
+    explain: '-O0 disables optimization (the default). Useful when debugging because variable values match the source 1:1.'
+  },
+  {
+    id: 3, topic: 'Compilation', type: 'mc',
+    q: 'Which command produces a shared library (.so) from object files?',
+    options: ['ar rcs libfoo.a obj.o', 'gcc -shared -o libfoo.so obj.o', 'gcc -static -o libfoo.so obj.o', 'ld -r obj.o'],
+    answer: 1,
+    explain: 'gcc -shared produces a .so. ar makes static archives (.a). -static is for fully-static executables.'
+  },
+  {
+    id: 4, topic: 'Compilation', type: 'tf',
+    q: 'When linking against a static library, the order of arguments to gcc can matter.',
+    answer: true,
+    explain: 'The traditional Unix linker resolves symbols in a single pass. Object files referencing a symbol must come BEFORE the library that defines it on the command line.'
+  },
+  {
+    id: 5, topic: 'Compilation', type: 'tf',
+    q: 'Header (.h) files should be passed to gcc on the command line alongside .c files.',
+    answer: false,
+    explain: 'You only pass .c (and possibly .o, .a, .so) files. Headers are pulled in by #include during preprocessing.'
+  },
+  {
+    id: 6, topic: 'Compilation', type: 'short',
+    q: 'Write the GCC flag to link against the math library libm.',
+    answers: ['-lm'],
+    explain: '-l<name> links libname (the "lib" prefix and ".a/.so" suffix are added automatically).'
+  },
+  {
+    id: 7, topic: 'Compilation', type: 'short',
+    q: 'Write the GCC flag to add /usr/local/include to the header search path.',
+    answers: ['-I/usr/local/include', '-I /usr/local/include'],
+    explain: '-I adds a directory to the header search path. May be combined with -I multiple times.'
+  },
+  {
+    id: 8, topic: 'Compilation', type: 'short',
+    q: 'Write the GCC flag to add /opt/lib to the LIBRARY search path at link time.',
+    answers: ['-L/opt/lib', '-L /opt/lib'],
+    explain: '-L adds a directory the linker will search for -l libraries. Distinct from runtime search (handled by RPATH or LD_LIBRARY_PATH).'
+  },
+  {
+    id: 9, topic: 'Compilation', type: 'mc',
+    q: 'What does <code>ldd</code> do?',
+    options: [
+      'Loads a debugger',
+      'Lists the shared-library dependencies of a dynamic executable',
+      'Detects undefined behavior',
+      'Compiles object files'
+    ],
+    answer: 1,
+    explain: 'ldd shows what shared libraries an executable needs and where the loader will find them at runtime.'
+  },
+  {
+    id: 10, topic: 'Compilation', type: 'mc',
+    q: 'What does <code>nm</code> do?',
+    options: [
+      'Renames a file',
+      'Lists the symbols defined or referenced in an object file or executable',
+      'Builds a Makefile',
+      'Strips debug info'
+    ],
+    answer: 1,
+    explain: 'nm prints the symbol table — useful for spotting undefined references (U), text symbols (T), data (D), etc.'
+  },
+  {
+    id: 11, topic: 'Compilation', type: 'mc',
+    q: 'What does compiling with -DNDEBUG do?',
+    options: [
+      'Enables debug printf statements',
+      'Disables assert() macros (they expand to nothing)',
+      'Disables optimization',
+      'Strips ELF debug sections'
+    ],
+    answer: 1,
+    explain: 'When NDEBUG is defined, the assert macro becomes ((void)0) — no runtime check at all. Common in release builds.'
+  },
+  {
+    id: 12, topic: 'Compilation', type: 'tf',
+    q: 'A statically linked executable does NOT require shared libraries to be present at runtime.',
+    answer: true,
+    explain: 'Static linking copies all needed library code into the executable itself, so there is no runtime .so dependency.'
+  },
+  {
+    id: 13, topic: 'Compilation', type: 'mc',
+    q: 'An object file (.o) typically contains:',
+    options: [
+      'C source code',
+      'Machine code possibly with unresolved external symbol references',
+      'Fully linked machine code ready to run',
+      'Preprocessor directives in expanded form'
+    ],
+    answer: 1,
+    explain: 'A .o has compiled machine code, a symbol table, and relocation entries. The linker resolves cross-file references later.'
+  },
+  {
+    id: 14, topic: 'Compilation', type: 'short',
+    q: 'In a Makefile rule, what does <code>$@</code> represent?',
+    answers: [
+      'target', 'the target', 'target name', 'the target name', 'name of the target',
+      'target of the rule'
+    ],
+    explain: '$@ = the target. $< = first prerequisite. $^ = all prerequisites. $? = prerequisites newer than the target.'
+  },
+  {
+    id: 15, topic: 'Compilation', type: 'mc',
+    q: 'What does <code>.PHONY: clean</code> mean in a Makefile?',
+    options: [
+      'clean is a fake/phony rule that should not be optimized',
+      'clean is not associated with a file — make will run its recipe regardless of any file named "clean"',
+      'clean is hidden from `make help`',
+      'clean must be run before any other target'
+    ],
+    answer: 1,
+    explain: 'Phony targets always run their recipe. Without .PHONY, if a file named "clean" exists, make would consider the target up-to-date and skip the recipe.'
+  },
+
+  // ============ FILE I/O (16-30) ============
+  {
+    id: 16, topic: 'File I/O', type: 'mc',
+    q: 'Why is fgets generally safer than scanf for reading a line of user input?',
+    options: [
+      'fgets is faster',
+      'fgets takes an explicit buffer size limit, preventing overflow',
+      'fgets handles binary data',
+      'fgets validates the input format'
+    ],
+    answer: 1,
+    explain: 'fgets(buf, size, fp) reads at most size-1 chars and always NUL-terminates. scanf("%s", buf) has no built-in length limit by default.'
+  },
+  {
+    id: 17, topic: 'File I/O', type: 'mc',
+    q: 'On success, fputs returns:',
+    options: [
+      'The number of characters written',
+      'A non-negative value (EOF on error)',
+      '0',
+      'The string itself'
+    ],
+    answer: 1,
+    explain: 'fputs is documented as returning a non-negative value on success and EOF on error — not a precise count.'
+  },
+  {
+    id: 18, topic: 'File I/O', type: 'mc',
+    q: 'Which mode opens a file for APPENDING, creating the file if it does not exist?',
+    options: ['"r+"', '"w"', '"a"', '"rb"'],
+    answer: 2,
+    explain: '"a" appends to the end (creates if missing). "w" creates/truncates. "r+" requires the file to exist.'
+  },
+  {
+    id: 19, topic: 'File I/O', type: 'mc',
+    q: 'What is the return type of <code>ftell</code>?',
+    options: ['int', 'size_t', 'long', 'off_t'],
+    answer: 2,
+    explain: 'long ftell(FILE *). For very large files, fgetpos/fsetpos with fpos_t are more portable.'
+  },
+  {
+    id: 20, topic: 'File I/O', type: 'tf',
+    q: 'fseek(fp, 100, SEEK_END) is well-defined and positions the stream 100 bytes past end-of-file.',
+    answer: true,
+    explain: 'You can seek past EOF. Subsequent writes there will extend the file (with the gap in some systems being filled with zeros).'
+  },
+  {
+    id: 21, topic: 'File I/O', type: 'mc',
+    q: 'What does <code>fread</code> return?',
+    options: [
+      'The total number of bytes read',
+      'The number of complete items (nmemb) successfully read',
+      'EOF on success, 0 on failure',
+      '1 on success, 0 on failure'
+    ],
+    answer: 1,
+    explain: 'fread(ptr, size, nmemb, fp) returns nmemb on full success — the COUNT of items, not bytes. To get bytes, multiply by size.'
+  },
+  {
+    id: 22, topic: 'File I/O', type: 'mc',
+    q: 'What does <code>perror("fopen")</code> do?',
+    options: [
+      'Aborts the program with the given message',
+      'Prints "fopen: <description of errno>" to stderr',
+      'Reads errno from stdin',
+      'Returns the error code'
+    ],
+    answer: 1,
+    explain: 'perror prints your prefix string, a colon, and a human-readable description of the current errno, all to stderr.'
+  },
+  {
+    id: 23, topic: 'File I/O', type: 'tf',
+    q: 'tmpfile() creates a temporary binary file that\'s automatically removed when the file is closed or the program exits.',
+    answer: true,
+    explain: 'tmpfile returns a FILE * opened in "wb+" mode; the file is unlinked automatically. Useful for scratch storage.'
+  },
+  {
+    id: 24, topic: 'File I/O', type: 'mc',
+    q: 'What does <code>printf("%05d", 42)</code> print?',
+    options: ['"42"', '"42   "', '"   42"', '"00042"'],
+    answer: 3,
+    explain: 'Width 5 with the 0 flag pads with leading zeros instead of spaces.'
+  },
+  {
+    id: 25, topic: 'File I/O', type: 'short',
+    q: 'Print the value of a double <code>x</code> with exactly 3 digits after the decimal point. Provide just the printf format STRING (including quotes).',
+    answers: ['"%.3f"', '"%.3lf"', "'%.3f'", '%.3f'],
+    explain: '%.3f or %.3lf — the precision after the dot is the number of decimal digits.'
+  },
+  {
+    id: 26, topic: 'File I/O', type: 'mc',
+    q: 'What does <code>fflush(stdout)</code> do?',
+    options: [
+      'Closes stdout',
+      'Forces any buffered output to be written to the underlying device',
+      'Discards pending output',
+      'Sets stdout to unbuffered mode'
+    ],
+    answer: 1,
+    explain: 'Useful when output appears in the wrong order, or before a fork/exec, or in interactive prompts that don\'t end with \\n.'
+  },
+  {
+    id: 27, topic: 'File I/O', type: 'tf',
+    q: 'On Linux/Unix, opening a file in "r" vs "rb" makes essentially no difference at the byte level.',
+    answer: true,
+    explain: 'POSIX systems treat text and binary identically. On Windows, "rb" prevents \\r\\n → \\n translation.'
+  },
+  {
+    id: 28, topic: 'File I/O', type: 'mc',
+    q: '<code>fgetc</code> returns EOF (typically -1) when:',
+    options: [
+      'It reads a NUL byte',
+      'It reaches end-of-file OR encounters a read error',
+      'The file is empty',
+      'The buffer is full'
+    ],
+    answer: 1,
+    explain: 'EOF is returned for both EOF and error. Use feof()/ferror() to disambiguate. fgetc returns int (not char) precisely so EOF can be distinguished from valid 0xFF byte.'
+  },
+  {
+    id: 29, topic: 'File I/O', type: 'mc',
+    q: 'What does <code>ungetc(c, fp)</code> do?',
+    options: [
+      'Closes the stream',
+      'Pushes a character back onto the stream so the next read returns it',
+      'Removes the last character from the file',
+      'Converts c to lowercase'
+    ],
+    answer: 1,
+    explain: 'Used by lexers/parsers when you read one character past what you wanted. The standard guarantees only one pushback.'
+  },
+  {
+    id: 30, topic: 'File I/O', type: 'short',
+    q: 'In one short phrase: why should you avoid <code>fflush(stdin)</code>?',
+    answers: [
+      'GRADE_MANUAL',
+      'undefined behavior', 'undefined', 'not defined for input',
+      'only defined for output streams', 'only for output',
+      'not portable', 'undefined for input streams'
+    ],
+    explain: 'fflush is only defined for output streams (or update streams where the last operation was a write). On input streams it is undefined behavior. Some platforms (Windows) define an extension; portable code should not rely on it.',
+    manual: true
+  },
+
+  // ============ STRINGS (31-35) ============
+  {
+    id: 31, topic: 'Strings', type: 'tf',
+    q: 'strcat(dest, src) is safe to call when src and dest overlap.',
+    answer: false,
+    explain: 'Overlap → undefined behavior. Same goes for strcpy, memcpy. Use memmove if regions may overlap.'
+  },
+  {
+    id: 32, topic: 'Strings', type: 'tf',
+    q: 'strncpy always writes a NUL terminator into the destination.',
+    answer: false,
+    explain: 'If src has length ≥ n, strncpy writes exactly n chars and NO terminator. This is a notorious footgun — many people prefer snprintf or strlcpy.'
+  },
+  {
+    id: 33, topic: 'Strings', type: 'mc',
+    q: 'Difference between memcpy and strcpy?',
+    options: [
+      'memcpy is always faster',
+      'memcpy copies exactly n bytes; strcpy copies up to and including the first NUL',
+      'strcpy is for binary; memcpy is for text',
+      'They are interchangeable'
+    ],
+    answer: 1,
+    explain: 'memcpy doesn\'t care about content — it copies n raw bytes. strcpy stops at NUL and includes it.'
+  },
+  {
+    id: 34, topic: 'Strings', type: 'mc',
+    q: 'How does <code>snprintf</code> differ from <code>sprintf</code>?',
+    options: [
+      'snprintf only works with integers',
+      'snprintf takes a buffer-size limit, preventing buffer overflow',
+      'snprintf does not NUL-terminate',
+      'snprintf returns void'
+    ],
+    answer: 1,
+    explain: 'snprintf(buf, size, fmt, ...) writes at most size-1 chars + NUL. Always prefer it over sprintf.'
+  },
+  {
+    id: 35, topic: 'Strings', type: 'mc',
+    q: '<code>strchr(s, c)</code> returns:',
+    options: [
+      'The number of times c appears in s',
+      'A pointer to the first occurrence of c in s, or NULL if not found',
+      'The 0-based index of c in s',
+      'The character before c'
+    ],
+    answer: 1,
+    explain: 'strchr searches from the start; strrchr searches from the end. Both return a pointer or NULL.'
+  },
+
+  // ============ MEMORY & POINTERS (36-50) ============
+  {
+    id: 36, topic: 'Memory', type: 'mc',
+    q: 'Difference between <code>malloc(n)</code> and <code>calloc(1, n)</code>?',
+    options: [
+      'calloc is faster',
+      'calloc zero-initializes the allocated memory; malloc leaves it indeterminate',
+      'malloc can be freed; calloc cannot',
+      'They are identical'
+    ],
+    answer: 1,
+    explain: 'calloc zeroes the bytes it returns. malloc returns memory with whatever was there before — reading without writing first is undefined.'
+  },
+  {
+    id: 37, topic: 'Memory', type: 'mc',
+    q: '<code>realloc(NULL, n)</code> is equivalent to:',
+    options: ['free(n)', 'malloc(n)', 'calloc(1, n)', 'Undefined behavior'],
+    answer: 1,
+    explain: 'The C standard explicitly defines realloc(NULL, n) to behave like malloc(n).'
+  },
+  {
+    id: 38, topic: 'Memory', type: 'tf',
+    q: 'Calling <code>free</code> twice on the same non-NULL pointer is well-defined behavior.',
+    answer: false,
+    explain: 'Double-free is undefined behavior and a classic exploitation primitive (heap corruption). Set pointers to NULL after free to avoid it (free(NULL) is safe).'
+  },
+  {
+    id: 39, topic: 'Memory', type: 'mc',
+    q: 'Which tool is most commonly used to detect memory leaks and invalid memory accesses?',
+    options: ['gdb', 'valgrind', 'strace', 'ldd'],
+    answer: 1,
+    explain: 'Valgrind\'s memcheck tool tracks allocations, accesses, and lifetimes. AddressSanitizer (-fsanitize=address) is a faster modern alternative.'
+  },
+  {
+    id: 40, topic: 'Memory', type: 'tf',
+    q: 'Valgrind requires recompiling the program with a special flag to function.',
+    answer: false,
+    explain: 'Valgrind works on any binary. Compiling with -g just gives nicer output (line numbers in stack traces).'
+  },
+  {
+    id: 41, topic: 'Memory', type: 'short',
+    q: 'Define a variable <code>p</code> that is a pointer to a const integer (the int can\'t be modified through p, but p itself can be reassigned).',
+    answers: [
+      'const int *p;', 'int const *p;', 'const int* p;', 'int const* p;',
+      'const int *p', 'int const *p'
+    ],
+    explain: 'Read right-to-left: "p is a pointer to int that is const". The const binds to int, not to p. So *p = 5 is forbidden, but p = &other is fine.'
+  },
+  {
+    id: 42, topic: 'Memory', type: 'mc',
+    q: 'Given <code>const int *p;</code> and an initialized <code>int * const q;</code>, which assignment is ALLOWED?',
+    options: [
+      '*p = 5;',
+      'p = NULL;',
+      'q = NULL;',
+      '*q = 5; AND q = NULL; (both)'
+    ],
+    answer: 1,
+    explain: 'p is a pointer to const → can\'t modify *p, but can re-aim p. q is const pointer to int → can modify *q, but can\'t re-aim q. So p = NULL is allowed.'
+  },
+  {
+    id: 43, topic: 'Memory', type: 'tf',
+    q: 'Dereferencing a NULL pointer is implementation-defined behavior.',
+    answer: false,
+    explain: 'It is UNDEFINED behavior — there is no requirement on what happens (it might crash, work, or do something weird depending on optimization).'
+  },
+  {
+    id: 44, topic: 'Memory', type: 'tf',
+    q: 'A local pointer variable in a function is guaranteed to be initialized to NULL before use.',
+    answer: false,
+    explain: 'Only static and global storage gets zero-initialized. Locals (automatic storage) have indeterminate values until you assign to them.'
+  },
+  {
+    id: 45, topic: 'Memory', type: 'tf',
+    q: 'For an array <code>a</code>, the expression <code>a[i]</code> is defined as <code>*(a + i)</code>.',
+    answer: true,
+    explain: 'This is in the C standard — and it follows that i[a] is also legal and equivalent. (Don\'t actually write code like that.)'
+  },
+  {
+    id: 46, topic: 'Memory', type: 'short',
+    q: 'Given <code>int (*fp)(int) = somefunc;</code> write one valid expression to call it with the argument 5.',
+    answers: [
+      'fp(5);', 'fp(5)', '(*fp)(5);', '(*fp)(5)',
+      '(**fp)(5);', '(**fp)(5)'
+    ],
+    explain: 'Function pointers can be called via fp(5) (auto-decay) or (*fp)(5) (explicit deref) — both are equivalent.'
+  },
+  {
+    id: 47, topic: 'Memory', type: 'mc',
+    q: 'A common reason to use a pointer-to-pointer (<code>T **</code>) parameter is:',
+    options: [
+      'To save memory',
+      'To allow a function to modify the caller\'s pointer (e.g. update the head of a list)',
+      'To speed up access',
+      'To store more values in less space'
+    ],
+    answer: 1,
+    explain: 'Pass &p when the callee needs to write to p itself (e.g. setting it to NULL after free, or rewiring list heads).'
+  },
+  {
+    id: 48, topic: 'Memory', type: 'mc',
+    q: 'For <code>int arr[10];</code> on a 64-bit system, what are <code>sizeof(arr)</code> and <code>sizeof(&arr)</code>?',
+    options: ['40 and 40', '40 and 8', '8 and 8', '4 and 8'],
+    answer: 1,
+    explain: 'sizeof on the array is the full bytes (10×4 = 40). &arr has type int(*)[10] — a pointer, 8 bytes on 64-bit.'
+  },
+  {
+    id: 49, topic: 'Memory', type: 'tf',
+    q: 'Sequential malloc calls are guaranteed to return adjacent (contiguous) memory regions.',
+    answer: false,
+    explain: 'No such guarantee. The allocator may return them anywhere, in any order, with gaps. Use one larger allocation if you need contiguity.'
+  },
+  {
+    id: 50, topic: 'Memory', type: 'mc',
+    q: 'For <code>int x;</code>, <code>&amp;x</code> evaluates to:',
+    options: [
+      'The value stored in x',
+      'A pointer of type int * — the address of x',
+      'Always NULL',
+      'Undefined unless x is initialized'
+    ],
+    answer: 1,
+    explain: '& is the address-of operator. Result type is "pointer to whatever x is".'
+  },
+
+  // ============ STRUCTS / UNIONS / ENUMS (51-60) ============
+  {
+    id: 51, topic: 'Structs', type: 'mc',
+    q: 'Size of this struct on a 64-bit system?<pre class="code">struct s {\n  char a;\n  int b;\n  char c;\n  long d;\n};</pre>',
+    options: ['14', '16', '24', '32'],
+    answer: 2,
+    explain: 'a (1) + 3 padding + b (4) + c (1) + 7 padding + d (8) = 24. Long aligns to 8. Reordering fields largest-first gives 16.'
+  },
+  {
+    id: 52, topic: 'Structs', type: 'mc',
+    q: 'The primary purpose of bit-fields in a struct is:',
+    options: [
+      'To make struct access faster',
+      'To pack multiple small integer values into fewer bytes',
+      'To enable floating-point storage',
+      'To simplify pointer arithmetic'
+    ],
+    answer: 1,
+    explain: 'unsigned x : 3; takes 3 bits. Useful for hardware registers and protocol headers — though layout is implementation-defined.'
+  },
+  {
+    id: 53, topic: 'Structs', type: 'tf',
+    q: 'An anonymous struct (no tag, no typedef) declared inside a function can still be instantiated and used in that function.',
+    answer: true,
+    explain: 'You can write `struct { int x; int y; } p = {1,2};` — fine inline, but the type has no name to refer to elsewhere.'
+  },
+  {
+    id: 54, topic: 'Structs', type: 'mc',
+    q: 'Why might you write <code>struct node;</code> at the top of a file before any full struct definition?',
+    options: [
+      'To define the struct',
+      'To forward-declare it so a pointer to it can be used before the full layout is known',
+      'To create an instance',
+      'To make the struct exportable'
+    ],
+    answer: 1,
+    explain: 'Forward declaration. Lets you write struct node *next; in a function signature without the full layout being available yet — pointers don\'t need it.'
+  },
+  {
+    id: 55, topic: 'Structs', type: 'short',
+    q: 'Use typedef to define <code>Callback</code> as a function-pointer type that takes an int and returns void.',
+    answers: [
+      'typedef void (*Callback)(int);',
+      'typedef void(*Callback)(int);',
+      'typedef void (*Callback)(int x);',
+      'typedef void(*Callback)(int x);'
+    ],
+    explain: 'Function-pointer typedef syntax: typedef <return> (*<name>)(<args>); Once defined, you can write Callback cb = my_handler;'
+  },
+  {
+    id: 56, topic: 'Structs', type: 'mc',
+    q: '<code>struct point p = {.x = 1, .y = 2};</code> — what feature is this?',
+    options: ['Compound literal', 'Designated initializer', 'Bit-field syntax', 'Type punning'],
+    answer: 1,
+    explain: 'Designated initializers (C99+) let you assign to fields by name in any order. Useful for partial init and resilience to field-order changes.'
+  },
+  {
+    id: 57, topic: 'Structs', type: 'tf',
+    q: 'Assigning one struct to another with <code>=</code> performs a member-wise copy of all fields (a "shallow copy").',
+    answer: true,
+    explain: 'b = a copies every member. If members are pointers, the pointed-to data is NOT duplicated (shallow). Same for passing structs by value.'
+  },
+  {
+    id: 58, topic: 'Structs', type: 'mc',
+    q: 'A common (though non-portable) use of unions is:',
+    options: [
+      'Type punning — reinterpreting the same bytes as different types',
+      'Implementing inheritance',
+      'Providing polymorphism',
+      'Multi-threading synchronization'
+    ],
+    answer: 0,
+    explain: 'Classic example: a union of float and uint32_t to inspect IEEE 754 bits. Strict-aliasing rules make it formally implementation-defined, but compilers explicitly support it.'
+  },
+  {
+    id: 59, topic: 'Structs', type: 'mc',
+    q: 'The size of a plain <code>enum color { R, G, B };</code> is:',
+    options: [
+      'Always 1 byte',
+      'Always 4 bytes',
+      'Implementation-defined (typically int — 4 bytes on most systems)',
+      'Equal to the number of members'
+    ],
+    answer: 2,
+    explain: 'C requires an enum type compatible with some integer type capable of representing all values. In practice, almost always int (4 bytes).'
+  },
+  {
+    id: 60, topic: 'Structs', type: 'tf',
+    q: 'A struct in C can have member functions that are called like <code>p.method()</code>.',
+    answer: false,
+    explain: 'No member functions in C — that\'s a C++ feature. You can store function POINTERS in a struct and call them, but the syntax is p.method(p, ...) (you pass the instance manually).'
+  },
+
+  // ============ BITWISE (61-67) ============
+  {
+    id: 61, topic: 'Bitwise', type: 'mc',
+    q: 'To extract bits 4-7 of an int <code>x</code> as a 4-bit value:',
+    options: ['(x >> 4) & 0xF', 'x & 0xF', '(x & 0xF) << 4', 'x ^ 0xF'],
+    answer: 0,
+    explain: 'Shift the desired bits down to position 0, then mask off everything else. 0xF = 0b1111.'
+  },
+  {
+    id: 62, topic: 'Bitwise', type: 'mc',
+    q: 'To SET bit 5 of <code>x</code> without affecting other bits:',
+    options: ['x = 1 << 5;', 'x |= 1 << 5;', 'x &= 1 << 5;', 'x ^= 1 << 5;'],
+    answer: 1,
+    explain: 'OR with a mask sets bits. AND clears all OTHER bits. XOR toggles. Plain assignment overwrites everything.'
+  },
+  {
+    id: 63, topic: 'Bitwise', type: 'tf',
+    q: 'The bitwise NOT operator <code>~</code> flips every bit, including the sign bit.',
+    answer: true,
+    explain: '~ is purely bit-level. ~0 (as int) is -1 on two\'s-complement systems. Compare with logical ! which is type-aware.'
+  },
+  {
+    id: 64, topic: 'Bitwise', type: 'mc',
+    q: 'For <code>signed int x = -1</code> (all 1s in two\'s complement), what does <code>x &gt;&gt; 1</code> typically produce on common compilers?',
+    options: [
+      '0',
+      '-1 (arithmetic shift sign-extends the high bit)',
+      'A positive number',
+      'Always undefined'
+    ],
+    answer: 1,
+    explain: 'Most compilers do arithmetic right-shift on signed values, preserving the sign. The C standard leaves this implementation-defined, so portable code should use unsigned for shifting.'
+  },
+  {
+    id: 65, topic: 'Bitwise', type: 'short',
+    q: 'Write a single C expression to count the number of bits set in an unsigned int <code>x</code> (any approach — built-in, loop, or formula).',
+    answers: [
+      'GRADE_MANUAL',
+      '__builtin_popcount(x)',
+      '__builtin_popcountl(x)',
+      '__builtin_popcountll(x)'
+    ],
+    explain: 'Common solutions: __builtin_popcount(x) (GCC builtin, often a single instruction), or Brian Kernighan\'s loop: int n=0; while(x){ x &= x-1; n++; } (each iteration clears the lowest set bit).',
+    manual: true
+  },
+  {
+    id: 66, topic: 'Bitwise', type: 'mc',
+    q: 'What does this sequence do?<pre class="code">a ^= b;\nb ^= a;\na ^= b;</pre>',
+    options: [
+      'Sets both a and b to 0',
+      'Swaps the values of a and b without a temporary variable',
+      'Sets both to a XOR b',
+      'Has no net effect'
+    ],
+    answer: 1,
+    explain: 'Classic XOR swap. After step 1: a=A^B. Step 2: b = B^(A^B) = A. Step 3: a = (A^B)^A = B. Cute, but a temp variable is clearer and as fast.'
+  },
+  {
+    id: 67, topic: 'Bitwise', type: 'mc',
+    q: 'For x &gt; 0, the cleanest test for "x is a power of 2" is:',
+    options: [
+      '(x & 1) == 0',
+      '(x & (x - 1)) == 0',
+      '(x % 2) == 0',
+      '(x >> 1) == 0'
+    ],
+    answer: 1,
+    explain: 'A power of 2 has exactly one bit set. Subtracting 1 flips that bit and turns all lower bits to 1, so the AND is 0. (Watch for x = 0 though — that also passes.)'
+  },
+
+  // ============ MACROS (68-72) ============
+  {
+    id: 68, topic: 'Macros', type: 'mc',
+    q: 'In a function-like macro, what does <code>#x</code> do?',
+    options: [
+      'Errors out',
+      'Stringifies x — converts the macro argument into a string literal',
+      'Comments x out',
+      'Negates x'
+    ],
+    answer: 1,
+    explain: '#define DEBUG(x) printf(#x " = %d\\n", x). DEBUG(count) → printf("count" " = %d\\n", count).'
+  },
+  {
+    id: 69, topic: 'Macros', type: 'mc',
+    q: 'What does the <code>##</code> operator do in a macro?',
+    options: [
+      'Comment marker',
+      'Token-pasting — concatenates two tokens into one',
+      'Stringification',
+      'Repeats the next token'
+    ],
+    answer: 1,
+    explain: '#define MAKE_NAME(x) func_##x — MAKE_NAME(foo) becomes the identifier func_foo.'
+  },
+  {
+    id: 70, topic: 'Macros', type: 'tf',
+    q: 'Variadic macros (with <code>...</code>) have been part of standard C since C99.',
+    answer: true,
+    explain: 'C99 introduced ... in macros and __VA_ARGS__ to expand them. Earlier code had to use compiler-specific extensions.'
+  },
+  {
+    id: 71, topic: 'Macros', type: 'mc',
+    q: 'Multi-statement macros are conventionally wrapped in <code>do { ... } while (0)</code> because:',
+    options: [
+      'It makes them run multiple times',
+      'It makes the macro behave as a single statement that is safe inside if/else without braces, and requires a trailing semicolon at the call site',
+      'It is faster',
+      'The C standard requires it'
+    ],
+    answer: 1,
+    explain: 'Without it, "if (cond) MY_MACRO(); else ..." can break in subtle ways. The do-while(0) idiom makes the macro behave like a single, parseable statement.'
+  },
+  {
+    id: 72, topic: 'Macros', type: 'tf',
+    q: 'An <code>inline</code> function is always faster than the equivalent function-like macro.',
+    answer: false,
+    explain: 'inline is a HINT — the compiler may ignore it. A macro is forced textual substitution, with no call overhead. In practice, modern compilers often inline regardless of the keyword, so the speed is comparable. Macros lose on type safety.'
+  },
+
+  // ============ LINKED LISTS & TREES (73-83) ============
+  {
+    id: 73, topic: 'Linked Lists', type: 'short',
+    q: 'Write <code>int list_length(struct node *head)</code> that returns the number of nodes in a singly-linked list (each node has int val and struct node *next).',
+    answers: [
+      'int list_length(struct node *head) { int n = 0; for (struct node *cur = head; cur; cur = cur->next) n++; return n; }',
+      'GRADE_MANUAL'
+    ],
+    explain: 'Walk through the list with a temp pointer, counting each non-NULL node. Equivalent recursive: return head ? 1 + list_length(head->next) : 0.',
+    manual: true
+  },
+  {
+    id: 74, topic: 'Linked Lists', type: 'mc',
+    q: 'What is the most common technique for detecting a cycle in a linked list?',
+    options: [
+      'Reverse the list',
+      'Floyd\'s "tortoise and hare" — two pointers moving at different speeds',
+      'Sort the list',
+      'Hash all the values'
+    ],
+    answer: 1,
+    explain: 'Slow pointer advances 1 step, fast pointer 2 steps. If they meet, there\'s a cycle. O(n) time, O(1) space.'
+  },
+  {
+    id: 75, topic: 'Linked Lists', type: 'short',
+    q: 'Write <code>struct node *reverse(struct node *head)</code> that reverses a singly-linked list iteratively and returns the new head.',
+    answers: [
+      'struct node *reverse(struct node *head) { struct node *prev = NULL; while (head) { struct node *next = head->next; head->next = prev; prev = head; head = next; } return prev; }',
+      'GRADE_MANUAL'
+    ],
+    explain: 'Three pointers: prev (the new tail of the reversed prefix), head (current node being processed), next (saved before we overwrite head->next). Slide them forward until head is NULL.',
+    manual: true
+  },
+  {
+    id: 76, topic: 'Linked Lists', type: 'mc',
+    q: 'To insert a value into a sorted linked list while maintaining order, you should:',
+    options: [
+      'Re-sort the entire list after insert',
+      'Walk the list until the next node\'s value would be greater than (or equal to) the new value, then splice in',
+      'Always insert at the head',
+      'Always insert at the tail'
+    ],
+    answer: 1,
+    explain: 'O(n) walk to find the slot, then O(1) splice. Maintaining sortedness on each insert is cheaper overall than inserting unsorted then sorting.'
+  },
+  {
+    id: 77, topic: 'Trees', type: 'tf',
+    q: 'In a binary search tree, every node\'s left subtree contains values less than the node, and the right subtree contains values greater.',
+    answer: true,
+    explain: 'That\'s the BST invariant. (Strict < and > assuming no duplicates; some BSTs allow duplicates on one side.)'
+  },
+  {
+    id: 78, topic: 'Trees', type: 'mc',
+    q: 'Preorder traversal of a binary tree visits nodes in what order?',
+    options: [
+      'Left, Root, Right',
+      'Root, Left, Right',
+      'Left, Right, Root',
+      'Right, Root, Left'
+    ],
+    answer: 1,
+    explain: 'Pre-order: root first, then left subtree, then right subtree. Useful for cloning or serializing a tree.'
+  },
+  {
+    id: 79, topic: 'Trees', type: 'short',
+    q: 'Write <code>int count(struct tree_node *root)</code> that recursively returns the number of nodes in a binary tree (each node has left/right pointers).',
+    answers: [
+      'int count(struct tree_node *root) { if (!root) return 0; return 1 + count(root->left) + count(root->right); }',
+      'GRADE_MANUAL'
+    ],
+    explain: 'Base case: NULL → 0. Recursive: 1 (this node) + count of left subtree + count of right subtree.',
+    manual: true
+  },
+  {
+    id: 80, topic: 'Trees', type: 'mc',
+    q: 'A binary tree is "balanced" (in the typical AVL sense) when:',
+    options: [
+      'All leaves are at the same depth',
+      'For every node, the heights of its two subtrees differ by at most 1',
+      'Every internal node has exactly two children',
+      'Insertions are always sorted'
+    ],
+    answer: 1,
+    explain: 'AVL balance: |height(left) - height(right)| ≤ 1 at every node. Other definitions exist (e.g. red-black, weight-balanced).'
+  },
+  {
+    id: 81, topic: 'Linked Lists', type: 'short',
+    q: 'Write <code>void delete_node(struct node *n)</code> that unlinks node <code>n</code> from a doubly-linked list and frees it. Assume n, n->prev, and n->next are all non-NULL.',
+    answers: [
+      'void delete_node(struct node *n) { n->prev->next = n->next; n->next->prev = n->prev; free(n); }',
+      'GRADE_MANUAL'
+    ],
+    explain: 'Bridge over n: predecessor\'s next skips to successor, successor\'s prev skips back to predecessor. Then free n. Order matters only in that you must read n->prev and n->next before freeing n.',
+    manual: true
+  },
+  {
+    id: 82, topic: 'Linked Lists', type: 'tf',
+    q: 'In a circular singly-linked list, the tail node\'s <code>next</code> pointer points back to the head.',
+    answer: true,
+    explain: 'That\'s the defining property. Iterating requires either a fixed start pointer (stop when you return to it) or a count.'
+  },
+  {
+    id: 83, topic: 'Linked Lists', type: 'short',
+    q: 'Write a function <code>struct node *merge(struct node *a, struct node *b)</code> that merges two sorted singly-linked lists into one sorted list, returning the head. (Reuse the existing nodes — do not allocate.)',
+    answers: [
+      'struct node *merge(struct node *a, struct node *b) { struct node dummy; struct node *tail = &dummy; dummy.next = NULL; while (a && b) { if (a->val <= b->val) { tail->next = a; a = a->next; } else { tail->next = b; b = b->next; } tail = tail->next; } tail->next = a ? a : b; return dummy.next; }',
+      'GRADE_MANUAL'
+    ],
+    explain: 'Use a dummy node so you don\'t need a special case for the first append. At each step, splice in whichever current head is smaller. When one list runs out, attach the rest of the other.',
+    manual: true
+  },
+
+  // ============ RECURSION & MEMORY LAYOUT (84-92) ============
+  {
+    id: 84, topic: 'Recursion', type: 'short',
+    q: 'Write a recursive Fibonacci function: <code>int fib(int n)</code> with fib(0)=0, fib(1)=1, fib(n)=fib(n-1)+fib(n-2).',
+    answers: [
+      'int fib(int n) { if (n < 2) return n; return fib(n-1) + fib(n-2); }',
+      'GRADE_MANUAL'
+    ],
+    explain: 'Direct translation of the definition. Note this is exponential time — real Fibonacci should be iterative or memoized.',
+    manual: true
+  },
+  {
+    id: 85, topic: 'Recursion', type: 'tf',
+    q: 'A tail-recursive function can typically be optimized by the compiler to use constant stack space (just like a loop).',
+    answer: true,
+    explain: 'When the recursive call is the last action, the current frame can be reused. GCC at -O2 often does this automatically. C does not require it, though.'
+  },
+  {
+    id: 86, topic: 'Memory Layout', type: 'mc',
+    q: 'What does the <code>.text</code> segment of an ELF executable hold?',
+    options: [
+      'Global variables',
+      'The compiled machine instructions (the program\'s code)',
+      'The stack',
+      'The heap'
+    ],
+    answer: 1,
+    explain: '.text is read-only and executable. Function bodies live here.'
+  },
+  {
+    id: 87, topic: 'Memory Layout', type: 'mc',
+    q: 'The <code>.rodata</code> segment holds:',
+    options: [
+      'Read-only data: string literals, const globals',
+      'Mutable global variables',
+      'Heap allocations',
+      'Stack frames'
+    ],
+    answer: 0,
+    explain: 'rodata = "read-only data". Writing here typically segfaults — which is why "char *s = "hi"; s[0] = \'H\';" crashes but "char s[] = "hi"; s[0] = \'H\';" is fine.'
+  },
+  {
+    id: 88, topic: 'Memory Layout', type: 'tf',
+    q: 'In a typical x86-64 Linux stack frame, the saved frame pointer (rbp) is stored just above (at a higher address than) the return address.',
+    answer: false,
+    explain: 'It\'s the other way: the call instruction pushes the return address, then the function pushes the saved rbp. So saved-rbp is at a LOWER address than the return address.'
+  },
+  {
+    id: 89, topic: 'Memory Layout', type: 'mc',
+    q: 'A stack canary is placed:',
+    options: [
+      'At the top of the stack frame, before the locals',
+      'Between the local variables and the saved return address — a buffer overflow that reaches the return address must trample it first',
+      'On the heap',
+      'In the .text segment'
+    ],
+    answer: 1,
+    explain: 'Before returning, the canary is checked. If it\'s wrong, the program aborts (calling __stack_chk_fail). Bypasses include leaking the canary or overwriting through an offset.'
+  },
+  {
+    id: 90, topic: 'Recursion', type: 'tf',
+    q: 'Recursion depth in C is limited only by the available RAM.',
+    answer: false,
+    explain: 'Limited by the STACK size, which is typically much smaller than RAM (default ~8MB on Linux, can be raised with ulimit -s).'
+  },
+  {
+    id: 91, topic: 'Recursion', type: 'mc',
+    q: 'A "stack overflow" in C typically results in:',
+    options: [
+      'A clean error message and graceful exit',
+      'A segmentation fault (SIGSEGV)',
+      'The program continuing with garbage data',
+      'A compile-time error'
+    ],
+    answer: 1,
+    explain: 'When the stack grows past its allocated region, the access hits an unmapped page (often a guard page) and the kernel sends SIGSEGV.'
+  },
+  {
+    id: 92, topic: 'Memory Layout', type: 'tf',
+    q: 'On the x86-64 System V ABI (Linux/macOS), the first six integer arguments to a function are passed in registers, not on the stack.',
+    answer: true,
+    explain: 'rdi, rsi, rdx, rcx, r8, r9 — in that order. Floats use xmm0-xmm7. Additional args spill to the stack. Windows x64 uses a different convention.'
+  },
+
+  // ============ MISC & ADVANCED (93-100) ============
+  {
+    id: 93, topic: 'Misc', type: 'mc',
+    q: 'Where is <code>const int x = 5;</code> declared at file scope (outside any function) typically stored?',
+    options: ['Stack', '.rodata (read-only data)', '.bss', 'Heap'],
+    answer: 1,
+    explain: 'Initialized const globals go in .rodata. Trying to modify (via cast-away-const) is undefined and usually segfaults.'
+  },
+  {
+    id: 94, topic: 'Misc', type: 'mc',
+    q: 'What is <code>errno</code>?',
+    options: [
+      'A function that returns the last error code',
+      'A thread-local integer (or macro expanding to one) set by many library calls on error',
+      'A macro that aborts the program',
+      'The exit status of the previous shell command'
+    ],
+    answer: 1,
+    explain: 'errno is per-thread on modern systems. Always check it immediately after a failing call — many subsequent calls clobber it.'
+  },
+  {
+    id: 95, topic: 'Misc', type: 'mc',
+    q: 'Difference between <code>exit()</code> and <code>return</code> from main?',
+    options: [
+      'They are entirely different — return doesn\'t terminate the program',
+      'exit() can be called from any function and terminates the whole program; both flush stdio buffers and run atexit handlers',
+      'return only works in main; exit can be used elsewhere',
+      'B and C are both correct'
+    ],
+    answer: 3,
+    explain: 'In main, "return n" and "exit(n)" are equivalent. From other functions, only exit terminates the program (return just leaves the function).'
+  },
+  {
+    id: 96, topic: 'Misc', type: 'tf',
+    q: 'Most standard library functions (malloc, printf, etc.) are async-signal-safe and can be safely called from a signal handler.',
+    answer: false,
+    explain: 'Very few functions are async-signal-safe (the list in signal-safety(7) is short — write, _exit, etc.). The recommended pattern is to set a volatile sig_atomic_t flag in the handler and check it in main code.'
+  },
+  {
+    id: 97, topic: 'Misc', type: 'mc',
+    q: 'On success, <code>fork()</code> returns:',
+    options: [
+      '0 in both parent and child',
+      '0 in the child, the new child\'s PID in the parent (and -1 in the parent on failure)',
+      'The parent\'s PID in the child',
+      'void'
+    ],
+    answer: 1,
+    explain: 'Two return values from one call. The classic pattern: pid_t pid = fork(); if (pid == 0) { /* child */ } else if (pid > 0) { /* parent */ } else { /* error */ }.'
+  },
+  {
+    id: 98, topic: 'Misc', type: 'mc',
+    q: '<code>select()</code> and <code>poll()</code> are used to:',
+    options: [
+      'Wait until one of multiple file descriptors becomes ready for I/O',
+      'Pick a random number from a uniform distribution',
+      'Sort an array of integers',
+      'Choose which process the kernel scheduler runs next'
+    ],
+    answer: 0,
+    explain: 'I/O multiplexing — block until any fd in a set is readable/writable/has-an-error. epoll on Linux is more scalable for many fds.'
+  },
+  {
+    id: 99, topic: 'Misc', type: 'tf',
+    q: 'Network byte order is big-endian.',
+    answer: true,
+    explain: 'TCP/IP and most network protocols specify big-endian. Use htons/htonl to convert host → network and ntohs/ntohl for the reverse.'
+  },
+  {
+    id: 100, topic: 'Misc', type: 'mc',
+    q: 'In a Makefile, what does the pattern rule <code>%.o: %.c</code> mean?',
+    options: [
+      'Build a file called %.o from one called %.c',
+      'A generic rule: any target matching <stem>.o has a prerequisite <stem>.c — used to compile any .c into the same-named .o',
+      'A wildcard that lists all .o and .c files',
+      'A comment marker'
+    ],
+    answer: 1,
+    explain: 'The % is a wildcard that captures the same stem on both sides. So a target foo.o automatically depends on foo.c, and the recipe runs once per such pairing.'
+  }
+];
+
+/* ============================================================
+   ENGINE
+   ============================================================ */
+
+const state = {
+  activeTest: 1,
+  answers: { 1: {}, 2: {} },   // per-test answer maps
+  filter: 'all',
+};
+
+const TESTS = { 1: QUESTIONS, 2: QUESTIONS_2 };
+
+function activeQuestions() { return TESTS[state.activeTest]; }
+function getAnswers() { return state.answers[state.activeTest]; }
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function normalize(s) {
+  return String(s)
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{}();,*=<>+\-\/\[\]&|^!?:])\s*/g, '$1')
+    .replace(/['"`]/g, '')
+    .trim();
+}
+
+function shortAnswerCorrect(input, acceptable) {
+  const n = normalize(input);
+  if (!n) return false;
+  for (const a of acceptable) {
+    if (a === 'GRADE_MANUAL') continue;
+    if (normalize(a) === n) return true;
+  }
+  // partial match for very short keyword answers (>4 chars min, contains)
+  if (n.length >= 3) {
+    for (const a of acceptable) {
+      if (a === 'GRADE_MANUAL') continue;
+      const an = normalize(a);
+      if (an.length <= n.length + 4 && an.length >= 3) {
+        if (n === an) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function renderTopics() {
+  const el = document.getElementById('topics');
+  const qs = activeQuestions();
+  const TOPICS = [...new Set(qs.map(q => q.topic))];
+  let html = `<button class="chip active" data-topic="all">All Topics (${qs.length})</button>`;
+  for (const t of TOPICS) {
+    const count = qs.filter(q => q.topic === t).length;
+    html += `<button class="chip" data-topic="${escapeHtml(t)}">${escapeHtml(t)} (${count})</button>`;
+  }
+  el.innerHTML = html;
+  el.querySelectorAll('.chip').forEach(b => {
+    b.addEventListener('click', () => {
+      el.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      b.classList.add('active');
+      state.filter = b.dataset.topic;
+      applyFilter();
+    });
+  });
+}
+
+function applyFilter() {
+  document.querySelectorAll('.q').forEach(q => {
+    if (state.filter === 'all' || q.dataset.topic === state.filter) {
+      q.classList.remove('hidden');
+    } else {
+      q.classList.add('hidden');
+    }
+  });
+}
+
+function renderQuestion(q) {
+  const div = document.createElement('div');
+  div.className = 'q';
+  div.dataset.id = q.id;
+  div.dataset.topic = q.topic;
+
+  let body = '';
+
+  body += `<div class="q-head">
+    <span class="q-num">Q${String(q.id).padStart(3,'0')}</span>
+    <span class="q-topic">${escapeHtml(q.topic)}</span>
+    <span class="q-points">${q.type === 'mc' ? 'multiple choice' : q.type === 'tf' ? 'true / false' : q.manual ? 'short answer · self-graded' : 'short answer'}</span>
+  </div>`;
+
+  body += `<div class="q-text">${q.q}</div>`;
+
+  if (q.type === 'mc') {
+    body += `<div class="opts">`;
+    q.options.forEach((opt, i) => {
+      const letter = String.fromCharCode(65 + i);
+      body += `<label class="opt" data-idx="${i}">
+        <input type="radio" name="q${q.id}" value="${i}">
+        <span class="opt-letter">${letter}.</span>
+        <span class="opt-text">${opt}</span>
+      </label>`;
+    });
+    body += `</div>`;
+  } else if (q.type === 'tf') {
+    body += `<div class="opts">
+      <label class="opt" data-idx="true">
+        <input type="radio" name="q${q.id}" value="true">
+        <span class="opt-letter">T.</span>
+        <span class="opt-text">True</span>
+      </label>
+      <label class="opt" data-idx="false">
+        <input type="radio" name="q${q.id}" value="false">
+        <span class="opt-letter">F.</span>
+        <span class="opt-text">False</span>
+      </label>
+    </div>`;
+  } else {
+    if (q.manual) {
+      body += `<textarea class="short-textarea" placeholder="// type your code here — multi-line supported" spellcheck="false" autocomplete="off"></textarea>`;
+      body += `<div class="textarea-hint">Tab inserts spaces · Shift+Enter for newline · Enter alone does not submit</div>`;
+    } else {
+      body += `<input type="text" class="short-input" placeholder="type your answer..." spellcheck="false" autocomplete="off">`;
+    }
+  }
+
+  body += `<div class="q-actions">
+    <button class="check">Check Answer</button>
+    ${q.manual ? '<span class="answer-key" style="color:var(--ink-faint);font-style:italic">Self-grade — exact wording varies</span>' : ''}
+  </div>`;
+
+  body += `<div class="feedback"><div class="feedback-tag"></div><div class="feedback-body"></div></div>`;
+
+  div.innerHTML = body;
+
+  // Wire up
+  if (q.type === 'mc' || q.type === 'tf') {
+    div.querySelectorAll('.opt').forEach(label => {
+      label.addEventListener('click', () => {
+        div.querySelectorAll('.opt').forEach(l => l.classList.remove('selected'));
+        label.classList.add('selected');
+      });
+    });
+  }
+  div.querySelector('.check').addEventListener('click', () => checkAnswer(q.id));
+  if (q.type === 'short') {
+    if (q.manual) {
+      const ta = div.querySelector('.short-textarea');
+      // Tab key inserts two spaces instead of changing focus
+      ta.addEventListener('keydown', e => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const start = ta.selectionStart, end = ta.selectionEnd;
+          ta.value = ta.value.substring(0, start) + '  ' + ta.value.substring(end);
+          ta.selectionStart = ta.selectionEnd = start + 2;
+        }
+      });
+    } else {
+      const input = div.querySelector('.short-input');
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); checkAnswer(q.id); }
+      });
+    }
+  }
+
+  return div;
+}
+
+function renderAll() {
+  const root = document.getElementById('quiz');
+  root.innerHTML = '';
+  activeQuestions().forEach(q => root.appendChild(renderQuestion(q)));
+  // Restore any previous answers for this test
+  const ans = getAnswers();
+  Object.keys(ans).forEach(id => {
+    const rec = ans[id];
+    if (!rec.checked) return;
+    // Just leave them as cleared; user can re-check or grade-all again.
+    // (We could re-populate inputs here if desired — currently a fresh canvas per render.)
+  });
+}
+
+function checkAnswer(id) {
+  const q = activeQuestions().find(x => x.id === id);
+  const div = document.querySelector(`.q[data-id="${id}"]`);
+  let correct = false;
+  let userVal = null;
+
+  if (q.type === 'mc') {
+    const sel = div.querySelector(`input[name="q${id}"]:checked`);
+    if (!sel) { showFeedback(div, null, 'Please select an answer.', q); return; }
+    userVal = parseInt(sel.value, 10);
+    correct = userVal === q.answer;
+    div.querySelectorAll('.opt').forEach((opt, i) => {
+      opt.classList.remove('right','wrong');
+      if (i === q.answer) opt.classList.add('right');
+      if (i === userVal && !correct) opt.classList.add('wrong');
+    });
+  } else if (q.type === 'tf') {
+    const sel = div.querySelector(`input[name="q${id}"]:checked`);
+    if (!sel) { showFeedback(div, null, 'Please select True or False.', q); return; }
+    userVal = sel.value === 'true';
+    correct = userVal === q.answer;
+    div.querySelectorAll('.opt').forEach(opt => {
+      opt.classList.remove('right','wrong');
+      const isCorrect = (opt.dataset.idx === String(q.answer));
+      if (isCorrect) opt.classList.add('right');
+      else if (opt.dataset.idx === String(userVal) && !correct) opt.classList.add('wrong');
+    });
+  } else {
+    const inputEl = div.querySelector('.short-textarea') || div.querySelector('.short-input');
+    const input = inputEl.value;
+    if (!input.trim()) { showFeedback(div, null, 'Please type an answer.', q); return; }
+    userVal = input;
+    if (q.manual) {
+      // For self-graded, accept any non-empty answer; show the explanation as the model answer
+      correct = null;  // null = self-graded
+    } else {
+      correct = shortAnswerCorrect(input, q.answers);
+    }
+  }
+
+  getAnswers()[id] = { value: userVal, correct: correct, checked: true };
+  showFeedback(div, correct, null, q);
+  div.classList.remove('correct','incorrect');
+  if (correct === true) div.classList.add('correct');
+  else if (correct === false) div.classList.add('incorrect');
+  updateCounters();
+}
+
+function showFeedback(div, correct, errorMsg, q) {
+  const fb = div.querySelector('.feedback');
+  fb.classList.remove('correct','incorrect','show');
+  const tag = fb.querySelector('.feedback-tag');
+  const body = fb.querySelector('.feedback-body');
+
+  if (errorMsg) {
+    tag.textContent = '';
+    body.textContent = errorMsg;
+    fb.classList.add('show');
+    return;
+  }
+
+  let answerLine = '';
+  if (q.type === 'mc') {
+    answerLine = `<div class="answer-key">Correct answer: <strong>${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}</strong></div>`;
+  } else if (q.type === 'tf') {
+    answerLine = `<div class="answer-key">Correct answer: <strong>${q.answer ? 'True' : 'False'}</strong></div>`;
+  } else if (q.type === 'short') {
+    if (q.manual) {
+      answerLine = `<div class="answer-key">Model answer: <strong>${escapeHtml(q.answers.find(a => a !== 'GRADE_MANUAL') || '(see explanation)')}</strong></div>`;
+    } else {
+      answerLine = `<div class="answer-key">Accepted: <strong>${escapeHtml(q.answers[0])}</strong></div>`;
+    }
+  }
+
+  if (correct === true) {
+    fb.classList.add('correct','show');
+    tag.textContent = '✓ Correct';
+    body.innerHTML = `<div>${q.explain}</div>${answerLine}`;
+  } else if (correct === false) {
+    fb.classList.add('incorrect','show');
+    tag.textContent = '✗ Not quite';
+    body.innerHTML = `<div>${q.explain}</div>${answerLine}`;
+  } else {
+    // self-graded
+    fb.classList.add('correct','show');
+    tag.textContent = '— Self-grade';
+    body.innerHTML = `<div>${q.explain}</div>${answerLine}<div class="answer-key" style="margin-top:8px;font-style:italic">Compare your answer to the model. Mark yourself honestly — the goal is learning, not points.</div>`;
+  }
+}
+
+function updateCounters() {
+  const ans = getAnswers();
+  const answered = Object.values(ans).filter(a => a.checked).length;
+  const correct = Object.values(ans).filter(a => a.correct === true).length;
+  const incorrect = Object.values(ans).filter(a => a.correct === false).length;
+  document.getElementById('answered-count').textContent = answered;
+  document.getElementById('correct-count').textContent = correct;
+  document.getElementById('incorrect-count').textContent = incorrect;
+}
+
+function gradeAll() {
+  // Force-check every visible unanswered question
+  activeQuestions().forEach(q => {
+    const ans = getAnswers();
+    if (!ans[q.id] || !ans[q.id].checked) {
+      const div = document.querySelector(`.q[data-id="${q.id}"]`);
+      if (q.type === 'mc' || q.type === 'tf') {
+        const sel = div.querySelector(`input[name="q${q.id}"]:checked`);
+        if (!sel) {
+          // mark as incorrect (skipped)
+          ans[q.id] = { value: null, correct: false, checked: true };
+          // reveal correct answer
+          div.querySelectorAll('.opt').forEach((opt, i) => {
+            const correctIdx = q.type === 'mc' ? q.answer : (q.answer ? 'true' : 'false');
+            const myIdx = q.type === 'mc' ? i : opt.dataset.idx;
+            if (myIdx === correctIdx || i === correctIdx) opt.classList.add('right');
+          });
+          showFeedback(div, false, null, q);
+          div.classList.add('incorrect');
+        } else {
+          checkAnswer(q.id);
+        }
+      } else {
+        const inputEl = div.querySelector('.short-textarea') || div.querySelector('.short-input');
+        if (!inputEl.value.trim()) {
+          getAnswers()[q.id] = { value: '', correct: false, checked: true };
+          showFeedback(div, false, null, q);
+          div.classList.add('incorrect');
+        } else {
+          checkAnswer(q.id);
+        }
+      }
+    }
+  });
+  updateCounters();
+  showScorePanel();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function showScorePanel() {
+  const panel = document.getElementById('score-panel');
+  panel.classList.add('show');
+
+  const qs = activeQuestions();
+  const ans = getAnswers();
+  const auto = qs.filter(q => !q.manual);
+  const correct = auto.filter(q => ans[q.id]?.correct === true).length;
+  const total = auto.length;
+  const pct = Math.round(100 * correct / total);
+
+  document.getElementById('score-fill').style.width = pct + '%';
+  document.getElementById('score-text').innerHTML =
+    `<strong class="accent">Test ${state.activeTest}: ${correct}/${total}</strong> auto-graded correct (<strong>${pct}%</strong>) — ${qs.length - total} self-graded short-answer questions excluded.`;
+
+  // breakdown by topic
+  const breakdown = {};
+  auto.forEach(q => {
+    if (!breakdown[q.topic]) breakdown[q.topic] = {right: 0, total: 0};
+    breakdown[q.topic].total++;
+    if (ans[q.id]?.correct === true) breakdown[q.topic].right++;
+  });
+  let html = '';
+  Object.keys(breakdown).sort().forEach(t => {
+    const b = breakdown[t];
+    const tpct = Math.round(100 * b.right / b.total);
+    html += `<div>${t}: <strong>${b.right}/${b.total}</strong> (${tpct}%)</div>`;
+  });
+  document.getElementById('topic-breakdown').innerHTML = html;
+}
+
+function revealAll() {
+  activeQuestions().forEach(q => {
+    const div = document.querySelector(`.q[data-id="${q.id}"]`);
+    showFeedback(div, q.manual ? null : true, null, q);
+    if (q.type === 'mc') {
+      div.querySelectorAll('.opt').forEach((opt, i) => {
+        if (i === q.answer) opt.classList.add('right');
+      });
+    } else if (q.type === 'tf') {
+      div.querySelectorAll('.opt').forEach(opt => {
+        if (opt.dataset.idx === String(q.answer)) opt.classList.add('right');
+      });
+    }
+  });
+}
+
+function resetQuiz() {
+  if (!confirm(`Reset Test ${state.activeTest}? Your progress on this test will be cleared.`)) return;
+  state.answers[state.activeTest] = {};
+  document.getElementById('score-panel').classList.remove('show');
+  state.filter = 'all';
+  renderAll();
+  renderTopics();
+  applyFilter();
+  updateCounters();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function switchTest(n) {
+  if (state.activeTest === n) return;
+  state.activeTest = n;
+  state.filter = 'all';
+  document.querySelectorAll('.test-tab').forEach(t => {
+    t.classList.toggle('active', parseInt(t.dataset.test) === n);
+  });
+  document.getElementById('score-panel').classList.remove('show');
+  renderTopics();
+  renderAll();
+  applyFilter();
+  updateCounters();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// Boot
+renderTopics();
+renderAll();
+applyFilter();
+updateCounters();
+document.getElementById('grade-all-btn').addEventListener('click', gradeAll);
+document.getElementById('reset-btn').addEventListener('click', resetQuiz);
+document.getElementById('reveal-all-btn').addEventListener('click', () => {
+  if (confirm('Reveal correct answers for ALL questions in this test? This will not affect your auto-grade score.')) revealAll();
+});
+document.querySelectorAll('.test-tab').forEach(t => {
+  t.addEventListener('click', () => switchTest(parseInt(t.dataset.test)));
+});
+</script>
+</body>
+</html>
+ 
